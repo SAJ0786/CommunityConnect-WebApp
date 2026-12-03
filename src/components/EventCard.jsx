@@ -1,3 +1,4 @@
+import EventAttendance from './EventAttendance.jsx';
 import { registrationUnavailable, registrationStatusLabel } from '../registration/registrationStatus.mjs';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { canEditEvent, canAdminAccessEvent, canArrangeEventNiaz, getSharePrivacy, getDisplayPrivacy } from '../utils/permissions';
@@ -334,6 +335,7 @@ export default function EventCard({
         </div>
       </div>
 
+      <EventAttendance event={event} expanded={Boolean(isExpanded)} profile={profile} />
       {event.registrationOnly && event.isRegistered && !isExpanded && <button type="button" className="event-registration-caption" onClick={click => { click.stopPropagation(); registration?.open?.(event,'history'); }}>{registrationUnavailable(event) ? 'Registration history' : 'View my registration'}</button>}
 
       {/* ── EXPANDED BODY ── */}

@@ -723,6 +723,16 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Attendance identities and counts are private. Clients can read only their
+    // own anonymous/account responses; all mutations and totals use callables.
+    match /eventAttendanceMembers/{uid}/responses/{eventKey} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /eventAttendanceTotals/{eventKey} {
+      allow read, write: if false;
+    }
+
     // ── Edit OTPs — Cloud Function only ──────────────────────────────────────
     match /editOtps/{docId} {
       allow read, write: if false;

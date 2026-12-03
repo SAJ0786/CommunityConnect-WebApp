@@ -1,0 +1,6 @@
+.event-attendance { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 8px; }
+.event-attendance select { width: auto; max-width: 100%; min-height: 44px; height: auto; padding: 8px 30px 8px 12px; line-height: 1.4; border: 1px solid var(--cc-accent-border); border-radius: 14px; background-color: var(--cc-accent-soft); color: var(--cc-accent-strong); font: inherit; }
+.event-attendance small { color: var(--cc-muted); }
+.event-attendance-totals { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.event-attendance-totals span { padding: 8px; border-radius: 8px; background: var(--cc-accent-soft); color: var(--cc-accent-strong); }
+.event-attendance button { min-height: 44px; padding: 8px; color: var(--cc-primary); background: transparent; border: 0; }

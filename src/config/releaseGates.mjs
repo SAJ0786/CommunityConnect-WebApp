@@ -7,3 +7,5 @@ export const REGISTRATION_REMINDERS_ENABLED = import.meta.env?.VITE_REGISTRATION
 export const REGISTRATION_REMINDER_HOLD = 'Registration reminders are awaiting separate backend activation. No reminder has been scheduled.';
 export const CITY_CATALOGUE_ENABLED = import.meta.env?.VITE_DYNAMIC_CITY_CATALOGUE_ENABLED === 'true';
 export const CITY_MANAGEMENT_ENABLED = CITY_CATALOGUE_ENABLED && import.meta.env?.VITE_CITY_MANAGEMENT_ENABLED === 'true' && import.meta.env?.VITE_READ_ONLY_PREVIEW !== 'true';
+
+export const EVENT_ATTENDANCE_ENABLED = import.meta.env?.VITE_EVENT_ATTENDANCE_ENABLED === 'true' && import.meta.env?.VITE_READ_ONLY_PREVIEW !== 'true';
