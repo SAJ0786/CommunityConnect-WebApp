@@ -1,7 +1,7 @@
 # Event attendance candidate
 
-Prepared for the held next release; not deployed. Default off via
-`VITE_EVENT_ATTENDANCE_ENABLED=true`; also disabled in read-only previews.
+Authorised for deployment on 4 December 2026 with the new native testing release.
+Enabled by `VITE_EVENT_ATTENDANCE_ENABLED=true`; disabled in read-only previews.
 
 Guests and signed-in users can choose Going, Not sure, Not going or Clear response
 on collapsed event cards. Opened cards show their selected icon. Only organisers
@@ -18,5 +18,5 @@ Deploy the rules additions and the canonical native repository's events-email
 `getEventAttendance`, `setEventAttendance`, `cleanupAttendanceAccount` functions
 before enabling this client. Backend environment flag: `EVENT_ATTENDANCE_ENABLED=true`.
 See the native repository's `docs/release/EVENT_ATTENDANCE.md` for the full release,
-privacy and validation contract. No builds, deployment or OTA are authorised by
-this source change; the release remains held.
+privacy and validation contract. Native builds are destined for TestFlight and
+Google Play internal testing; public store release remains a separate step.
