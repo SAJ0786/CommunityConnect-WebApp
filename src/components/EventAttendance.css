@@ -1,6 +1,33 @@
-.event-attendance { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 8px; }
-.event-attendance select { width: auto; max-width: 100%; min-height: 44px; height: auto; padding: 8px 30px 8px 12px; line-height: 1.4; border: 1px solid var(--cc-accent-border); border-radius: 14px; background-color: var(--cc-accent-soft); color: var(--cc-accent-strong); font: inherit; }
-.event-attendance small { color: var(--cc-muted); }
-.event-attendance-totals { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.event-attendance-totals span { padding: 8px; border-radius: 8px; background: var(--cc-accent-soft); color: var(--cc-accent-strong); }
-.event-attendance button { min-height: 44px; padding: 8px; color: var(--cc-primary); background: transparent; border: 0; }
+.event-attendance { display:flex; align-items:center; justify-content:center; min-width:0; }
+.event-attendance--docked { position:absolute; top:calc(50% - 20px); right:-6px; width:44px; z-index:3; }
+.event-attendance .event-attendance-trigger { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; width:100%; min-height:44px; margin:0; padding:2px; border:0; border-radius:0; background:transparent; box-shadow:none; font:inherit; cursor:pointer; }
+.event-attendance-trigger span { max-width:100%; font-size:.56rem; font-weight:600; line-height:1.2; text-align:center; }
+.event-attendance-trigger svg { flex-shrink:0; }
+.event-attendance--expanded { align-self:start; padding-top:8px; }
+.event-attendance--summary { grid-column:1 / -1; width:100%; gap:6px; padding:0 0 6px; }
+.event-attendance--summary .event-attendance-trigger { width:76px; flex:0 0 76px; border-left:1px solid var(--cc-border); }
+.event-attendance-stat { flex:1; min-height:44px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+.event-attendance-stat strong { color:var(--cc-text); font-size:.72rem; }
+.event-attendance-none { color:var(--cc-primary); }
+.event-attendance-going { color:var(--cc-success); }
+.event-attendance-unsure { color:var(--cc-warning-strong); }
+.event-attendance-notGoing { color:var(--cc-rose); }
+.event-attendance button:disabled { opacity:.45; cursor:default; }
+.event-attendance button:focus-visible, .event-attendance-menu button:focus-visible { outline:2px solid var(--cc-primary); outline-offset:2px; }
+.event-attendance-menu { position:fixed; z-index:20000; width:240px; max-height:calc(100dvh - 32px); overflow:auto; padding:8px; box-sizing:border-box; border:1px solid var(--cc-border); border-radius:14px; background:var(--cc-surface); color:var(--cc-text); box-shadow:var(--cc-shadow-raised); }
+.event-attendance-menu-title { padding:6px 8px; font-size:.7rem; color:var(--cc-muted); }
+.event-attendance-menu button { display:flex; align-items:center; gap:12px; width:100%; min-height:44px; padding:8px; margin:0; border:0; border-radius:6px; background:transparent; box-shadow:none; color:var(--cc-text); font:inherit; font-size:.8rem; text-align:left; cursor:pointer; }
+.event-attendance-menu button span { flex:1; }
+.event-attendance-menu button:hover, .event-attendance-menu button:focus-visible { background:var(--cc-background); }
+.event-attendance-menu button:disabled { opacity:.45; cursor:default; }
+.event-attendance-menu p { margin:4px 8px; color:var(--cc-muted); font-size:.7rem; line-height:1.5; }
+.event-attendance-menu p[role=alert] { color:var(--cc-danger); }
+/* Absolute utility controls preserve the card's original content height/width. */
+.event-native-buttons { position:relative; align-self:stretch; }
+.event-native-buttons > button:first-of-type { position:relative; top:-9px; right:0; }
+.event-native-buttons > button:last-of-type { position:relative; bottom:-9px; right:0; }
+.event-native-buttons .event-attendance-trigger { min-height:40px; color:inherit; }
+.event-native-buttons .event-attendance-trigger.event-attendance-none { color:var(--cc-primary); }
+.event-native-buttons .event-attendance-trigger.event-attendance-going { color:var(--cc-success); }
+.event-native-buttons .event-attendance-trigger.event-attendance-unsure { color:var(--cc-warning-strong); }
+.event-native-buttons .event-attendance-trigger.event-attendance-notGoing { color:var(--cc-rose); }

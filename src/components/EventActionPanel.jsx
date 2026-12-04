@@ -5,7 +5,7 @@ import '../styles/event-card.css';
 const ICONS = { share:Share2, directions:Route, contact:Mail, live:Radio, reminder:Bell, calendar:CalendarSync,
   niaz:Soup, edit:Pencil, editSeries:FolderPen, copy:Copy, delete:Trash2, deleteSeries:ListX,
   register:UserRound, editForm:FolderPen, responses:ClipboardList, registrationHistory:ClipboardList, approve:ShieldCheck };
-export default function EventActionPanel({ actions, handlers }) {
+export default function EventActionPanel({ actions, handlers, attendance }) {
   const registrationIds = new Set(['register', 'editForm', 'responses', 'registrationHistory', 'approve']);
   const renderAction = action => {
       const Icon = action.label === 'Watch on YouTube' ? Youtube : ICONS[action.id];
@@ -18,6 +18,7 @@ export default function EventActionPanel({ actions, handlers }) {
   };
   const registrationActions = actions.filter(action => registrationIds.has(action.id));
   return <div className="event-action-panel" role="group" aria-label="Event actions" onClick={event => event.stopPropagation()}>
+    {attendance}
     {actions.filter(action => !registrationIds.has(action.id)).map(renderAction)}
     {registrationActions.length > 0 && <div className="event-registration-actions" role="group" aria-label="Registration actions">{registrationActions.map(renderAction)}</div>}
   </div>;

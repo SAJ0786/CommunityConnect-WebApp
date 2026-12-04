@@ -326,6 +326,7 @@ export default function EventCard({
           <div className="event-native-badges"><span>{displayType}</span><span className="event-organiser">{organiser}</span></div>
         </div>
         <div className="event-native-buttons" onClick={click => click.stopPropagation()}>
+          {!isExpanded && <EventAttendance event={event} />}
           <button type="button" aria-label={isSaved ? 'Remove from Favourites' : 'Add to Favourites'} aria-pressed={isSaved}
             className={isSaved ? 'event-saved' : ''} disabled={!member || readOnly || !onSaveToggle}
             title={!member ? 'Sign in to save favourites.' : readOnly ? 'Disabled in the read-only preview.' : !onSaveToggle ? 'Favourites are unavailable on this screen.' : isSaved ? 'Remove from Favourites' : 'Add to Favourites'}
@@ -335,7 +336,6 @@ export default function EventCard({
         </div>
       </div>
 
-      <EventAttendance event={event} expanded={Boolean(isExpanded)} profile={profile} />
       {event.registrationOnly && event.isRegistered && !isExpanded && <button type="button" className="event-registration-caption" onClick={click => { click.stopPropagation(); registration?.open?.(event,'history'); }}>{registrationUnavailable(event) ? 'Registration history' : 'View my registration'}</button>}
 
       {/* ── EXPANDED BODY ── */}
@@ -349,7 +349,7 @@ export default function EventCard({
         {isExpanded && (
         <div className="event-card-details" style={{ borderTop:'1px solid var(--border)', paddingTop:10 }}>
           {event.registrationOnly && <h3>Registration Only - Event details</h3>}
-          <EventActionPanel actions={actions} handlers={handlers} />
+          <EventActionPanel actions={actions} handlers={handlers} attendance={<EventAttendance event={event} expanded profile={profile} />} />
           <p className="event-action-note">{readOnly ? 'Read-only preview: actions that change data are disabled. ' : ''}Unavailable actions are dimmed; their labels explain the restriction.</p>
           {event.registrationOnly && ['live', 'reminder'].map(id => {
             const action = actions.find(item => item.id === id);
