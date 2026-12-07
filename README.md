@@ -1,3 +1,8 @@
+> URL targets selected on 7 December 2026: app **https://communityconnect.siza.com.au**;
+> SIZA Apps website and policy pages **https://siza.com.au**; support **support@siza.info**.
+> Source updates are prepared; publication and native app-link acceptance remain
+> release steps. See `docs/SIZA_DOMAIN_MIGRATION_2026_12_07.md`.
+
 # CommunityConnect-WebApp
 
 The user-owned repository for the Community Connect web app and PWA:

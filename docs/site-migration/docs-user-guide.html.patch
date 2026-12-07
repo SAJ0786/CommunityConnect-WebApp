@@ -1,0 +1,5 @@
+--- a/docs/user-guide.html
++++ b/docs/user-guide.html
+@@ -20 +20 @@
+-        <a href="../index.html">Home</a><a href="user-guide.html">User Guide</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a class="nav-cta" href="https://download.communityevents.siza.info" target="_blank" rel="noopener">Download App</a>
++        <a href="../index.html">Home</a><a href="user-guide.html">User Guide</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a class="nav-cta" href="https://communityconnect.siza.com.au/download" target="_blank" rel="noopener">Download App</a>

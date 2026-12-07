@@ -47,5 +47,5 @@ const hashes=await Promise.all((await files(destination)).map(async file=>({
 const hosting=JSON.parse(await fs.readFile('firebase.json','utf8')).hosting;
 await fs.writeFile('.qa-web-release/firebase.hosting.json',JSON.stringify({hosting:{...hosting,site:'community-event-8b639',public:'site'}},null,2)+'\n');
 await fs.writeFile('.qa-web-release/site-manifest.json',JSON.stringify({builtAt:new Date().toISOString(),project:'community-event-8b639',
-  targetDomain:'communityconnect.siza.info',serviceWorkerCache:'ce-v'+buildTime,directoryEnabled:true,remindersEnabled:true,deployed:false,files:hashes},null,2)+'\n');
+  targetDomain:'communityconnect.siza.com.au',serviceWorkerCache:'ce-v'+buildTime,directoryEnabled:true,remindersEnabled:true,deployed:false,files:hashes},null,2)+'\n');
 console.log('Integrated candidate built with account workflows and reminders. Nothing deployed.');

@@ -115,7 +115,7 @@ if (/from\s+['"]react-native['"]/.test(moduleExperienceSource)) {
 if (!moduleExperienceSource.includes("productTitle: 'Events'") || !moduleExperienceSource.includes("productTitle: 'Business Directory'")) {
   throw new Error('Module-specific product titles are missing from the shared experience configuration.');
 }
-if (!legalSource.includes("SUPPORT_EMAIL = 'support@siza.info'") || !legalSource.includes("SIZA_WEBSITE_URL = 'https://siza.info'")) {
+if (!legalSource.includes("SUPPORT_EMAIL = 'support@siza.info'") || !legalSource.includes("SIZA_WEBSITE_URL = 'https://siza.com.au'")) {
   throw new Error('Shared legal/contact configuration is missing the production SIZA support details.');
 }
 const appVersionSource = fs.readFileSync(path.join(projectRoot, 'src', 'services', 'appVersion.js'), 'utf8');
@@ -128,7 +128,7 @@ if (!appSource.includes("from './src/services/appVersion'") ||
 if (!externalLinkSource.includes("Platform.OS === 'web'") || !externalLinkSource.includes("window.open(url, '_blank'")) {
   throw new Error('PWA external policy links must open in a separate browser tab.');
 }
-const appDownloadDomain = 'https://download.communityconnect.siza.info';
+const appDownloadDomain = 'https://communityconnect.siza.com.au/download';
 for (const [source, label] of [[storeLinksSource, 'native app share link'], [recoveredEventsSource, 'native events email link']]) {
   if (!source.includes(appDownloadDomain)) {
     throw new Error(`The ${label} must use ${appDownloadDomain}.`);

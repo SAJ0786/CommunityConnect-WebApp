@@ -1,8 +1,8 @@
 // ─── Community Event Calendar (Live ICS feed) ─────────────────────────────────
-// Short URL format: https://communityevents.siza.info/cal?t=<uid>
+// Short URL format: https://communityconnect.siza.com.au/cal?t=<uid>
 // This proxies through Firebase Hosting → calendarFeed Cloud Function
 
-const APP_DOMAIN = 'https://communityevents.siza.info';
+const APP_DOMAIN = 'https://communityconnect.siza.com.au';
 
 export function buildFeedUrl(projectId, region, uid) {
   // Short URL via hosting rewrite — much cleaner than the raw function URL

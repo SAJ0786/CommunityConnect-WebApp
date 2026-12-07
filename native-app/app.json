@@ -35,7 +35,10 @@
         ],
         "NSCameraUsageDescription": "Allow Community Connect Australia to use your camera when you choose to live stream an event.",
         "NSMicrophoneUsageDescription": "Allow Community Connect Australia to use your microphone when you choose to live stream an event."
-      }
+      },
+      "associatedDomains": [
+        "applinks:communityconnect.siza.com.au"
+      ]
     },
     "android": {
       "package": "info.siza.communityevents.app",

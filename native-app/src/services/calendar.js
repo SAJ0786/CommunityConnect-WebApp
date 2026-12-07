@@ -1,9 +1,10 @@
+import { canonicalCalendarFeed } from '../utils/calendarUrls';
 import { Linking, Platform } from 'react-native';
 import * as Calendar from 'expo-calendar';
 import * as Clipboard from 'expo-clipboard';
 import { getEventTitle } from './events';
 
-const APP_DOMAIN = 'https://communityevents.siza.info';
+const APP_DOMAIN = 'https://communityconnect.siza.com.au';
 
 export function buildFeedUrl(uid) {
   return `${APP_DOMAIN}/cal?t=${encodeURIComponent(uid || '')}`;

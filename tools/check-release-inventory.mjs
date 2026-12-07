@@ -27,7 +27,7 @@ async function read(args) {
     });
   });
 }
-const report = { checkedAt: new Date().toISOString(), project, requestedDomain: 'communityconnect.siza.info',
+const report = { checkedAt: new Date().toISOString(), project, requestedDomain: 'communityconnect.siza.com.au',
   status: 'incomplete', sites: [], functions: [], checks: {},
   limitations: ['Custom-domain mapping and deployed rules still require verification.',
     'A function name in this inventory does not prove source revision, behaviour or native-client compatibility.',

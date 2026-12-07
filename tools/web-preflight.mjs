@@ -34,7 +34,7 @@ try {
   const domains = data.authorizedDomains || [];
   report.authConfiguration = { httpStatus: response.status, readable: response.ok,
     localhostAuthorized: domains.includes('localhost'), loopbackIpAuthorized: domains.includes('127.0.0.1'),
-    proposedDomainAuthorized: domains.includes('communityconnect.siza.info'),
+    proposedDomainAuthorized: domains.includes('communityconnect.siza.com.au'),
     existingEventsDomainAuthorized: domains.includes('communityevents.siza.info') };
   if (previewHost) report.authConfiguration.previewDomainAuthorized = domains.includes(previewHost);
 } catch { report.authConfiguration = { readable: false, networkError: true }; }

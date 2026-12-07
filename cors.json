@@ -1,1 +1,14 @@
-'[{"origin":["https://communityevents.siza.info","https://community-event-8b639.web.app"],"method":["GET"],"maxAgeSeconds":3600}]' 
+[
+  {
+    "origin": [
+      "https://communityconnect.siza.com.au",
+      "https://communityconnect.siza.info",
+      "https://communityevents.siza.info",
+      "https://community-event-8b639.web.app"
+    ],
+    "method": [
+      "GET"
+    ],
+    "maxAgeSeconds": 3600
+  }
+]

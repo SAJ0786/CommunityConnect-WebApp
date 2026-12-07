@@ -8,15 +8,15 @@
   <meta name="description" content="Download Community Events App to keep connected with community.">
   <meta property="og:title" content="Community Events Australia">
   <meta property="og:description" content="Download Community Events App to keep connected with community.">
-  <meta property="og:image" content="https://communityconnect.siza.info/icons/icon-512.png">
+  <meta property="og:image" content="https://communityconnect.siza.com.au/icons/icon-512.png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
-  <meta property="og:url" content="https://communityconnect.siza.info/app">
+  <meta property="og:url" content="https://communityconnect.siza.com.au/app">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Community Events Australia">
   <meta name="twitter:description" content="Download Community Events App to keep connected with community.">
-  <meta name="twitter:image" content="https://communityconnect.siza.info/icons/icon-512.png">
+  <meta name="twitter:image" content="https://communityconnect.siza.com.au/icons/icon-512.png">
   <style>
     html,
     body {
@@ -115,7 +115,7 @@
       var iosStore = "https://apps.apple.com/au/app/community-events-australia/id6782770347";
       var androidStore = "https://play.google.com/store/apps/details?id=info.siza.communityevents.app";
       var microsoftStore = "https://apps.microsoft.com/detail/9NDGJZHL86KJ";
-      var webApp = "https://communityconnect.siza.info/";
+      var webApp = "https://communityconnect.siza.com.au/";
       var fallback = document.getElementById("fallback");
       var fallbackText = document.getElementById("fallbackText");
       var storeLink = document.getElementById("storeLink");
@@ -127,7 +127,7 @@
       }
 
       if (isAndroid) {
-        var intentUrl = "intent://communityevents.siza.info/app#Intent;scheme=https;package=info.siza.communityevents.app;S.browser_fallback_url=" + encodeURIComponent(androidStore) + ";end";
+        var intentUrl = "intent://communityconnect.siza.com.au/app#Intent;scheme=https;package=info.siza.communityevents.app;S.browser_fallback_url=" + encodeURIComponent(androidStore) + ";end";
         storeLink.href = androidStore;
         window.location.replace(intentUrl);
         setTimeout(function () { showFallback(androidStore); }, 1200);

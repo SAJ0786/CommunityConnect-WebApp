@@ -8,7 +8,7 @@ const {requireAuth} = require('./lib/requireAuth.js');
 const hosting = require('./lib/hosting/api.js');
 const {Client} = require('./lib/apiv2.js');
 const {hostingApiOrigin} = require('./lib/api.js');
-const project = 'community-event-8b639', domain = 'communityconnect.siza.info';
+const project = 'community-event-8b639', domain = 'communityconnect.siza.com.au';
 const report = {checkedAt:new Date().toISOString(),project,domain,status:'incomplete',sites:[],productionChanged:false};
 let phase='account';
 const timer = setTimeout(() => { console.error('Read-only Hosting check timed out. Earlier accepted evidence is retained.'); process.exit(1); },60000);

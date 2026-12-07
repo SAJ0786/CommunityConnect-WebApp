@@ -71,7 +71,7 @@ function testNavigationAndCopy() {
   assert.match(appSource, /currentUser\?\.isAnonymous \? null : currentUser\?\.uid/);
   const share = load('src/utils/storeLinks.js');
   const content = share.buildAppShareContent();
-  assert.ok(content.message.includes('https://download.communityconnect.siza.info'));
+  assert.ok(content.message.includes('https://communityconnect.siza.com.au/download'));
   assert.equal(content.message.split(share.APP_OPEN_LINK).length - 1, 1);
   assert.match(appSource, /Share\.share\(buildAppShareContent\(\)\)/);
   assert.match(read('src/components/ProfileScreen.js'), /Share\.share\(buildAppShareContent\(\)\)/);

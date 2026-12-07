@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const originIndex=process.argv.indexOf('--origin');
 const origin=originIndex>=0 ? process.argv[originIndex+1] : 'https://community-event-8b639--web-final-review-rfgev4f9.web.app';
-if(!['https://community-event-8b639--web-final-review-rfgev4f9.web.app','https://communityconnect.siza.info','https://community-event-8b639.web.app'].includes(origin)) throw new Error('Unexpected verification origin.');
+if(!['https://community-event-8b639--web-final-review-rfgev4f9.web.app','https://communityconnect.siza.com.au','https://community-event-8b639.web.app'].includes(origin)) throw new Error('Unexpected verification origin.');
 const manifest=JSON.parse(await fs.readFile('.qa-web-release/site-manifest.json','utf8'));
 const results=[];
 for(let offset=0;offset<manifest.files.length;offset+=6) {

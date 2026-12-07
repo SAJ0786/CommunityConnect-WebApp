@@ -41,7 +41,7 @@ function createCalendarHandlers({db,auth,HttpsError,serverTimestamp,now=()=>new 
       // Only already-used legacy feeds keep UID access. New subscribers never get it.
       tx.set(subscription,{active:true,generation,legacyEnabled:prior.active!==false && (prior.legacyEnabled===true || (prior.legacyEnabled!==false && Boolean(prior.lastPolled))),updatedAt:serverTimestamp()},{merge:true});
     });
-    return {url:'https://communityevents.siza.info/cal?s='+secret};
+    return {url:'https://communityconnect.siza.com.au/cal?s='+secret};
   }
   async function feed(req,res) {
     res.set('Content-Type','text/calendar; charset=utf-8');res.set('Cache-Control','private, no-store');res.set('X-Content-Type-Options','nosniff');
@@ -81,7 +81,7 @@ function createCalendarHandlers({db,auth,HttpsError,serverTimestamp,now=()=>new 
         entry.push('SUMMARY:'+escape(event.title || [event.eventType||'Event',event.hostName].filter(Boolean).join(' - ')));
         const suburb=event.suburb || event.address?.suburb;if(suburb)entry.push('LOCATION:'+escape(suburb));
         // No free-form notes, full address, host contact, answers, URLs to private media or pending drafts.
-        entry.push('DESCRIPTION:Open the event in Community Connect Australia for current details.','URL:https://communityconnect.siza.info/?'+(event.registrationOnly?'registration=':'event=')+encodeURIComponent(event.id),'END:VEVENT');
+        entry.push('DESCRIPTION:Open the event in Community Connect Australia for current details.','URL:https://communityconnect.siza.com.au/?'+(event.registrationOnly?'registration=':'event=')+encodeURIComponent(event.id),'END:VEVENT');
         lines.push(...entry);
       }
       // Recheck changes that occurred while the feed was being assembled.

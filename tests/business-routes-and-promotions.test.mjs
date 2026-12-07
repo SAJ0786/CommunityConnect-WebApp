@@ -11,7 +11,7 @@ test('public routes preserve Events, calendar, download and backend paths', () =
   const id = 'A name & Unicode café';
   assert.deepEqual(publicBusinessRoute(businessPath(id)), { type: 'business', id });
   for (const path of ['/businesses/view/%', '/businesses/view/a%2Fb', '/businesses/view/%00', '/businesses/view/..', '/businesses/unknown']) assert.deepEqual(publicBusinessRoute(path), { type: 'missing' });
-  assert.equal(businessShareUrl('example', 'https://communityconnect.siza.info'), 'https://communityconnect.siza.info/businesses/view/example');
+  assert.equal(businessShareUrl('example', 'https://communityconnect.siza.com.au'), 'https://communityconnect.siza.com.au/businesses/view/example');
   const params = new URLSearchParams(directoryQuery({ city: 'melbourne', search: 'food & tea', category: 'Food' }));
   assert.equal(params.get('q'), 'food & tea');
 });

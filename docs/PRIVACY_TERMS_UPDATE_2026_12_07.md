@@ -52,11 +52,12 @@ targets https://siza.com.au/privacy.html and https://siza.com.au/terms.html in
 source. These changes have not been released. Existing acceptance version remains
 `2026-09-08-community-connect`; do not treat it as acceptance of this new candidate.
 
-The domain already responds over HTTPS and currently serves the main SIZA Apps /
-Community Connect website. Whether the web application should use
-communityconnect.siza.com.au or replace the root website is awaiting the user's
-choice. No DNS or hosting changes have been made. The main website's canonical
-hosting source was not found in the approved app checkouts.
+The domain already responds over HTTPS and serves the main SIZA Apps website.
+The user confirmed that the app stays on a subdomain: communityconnect.siza.com.au.
+That app subdomain is also live and authorised for Firebase phone sign-in; updated
+source and policy wording are still not published. The website hosting source
+was not found locally, so a separate overlay candidate and link patches were
+prepared. See SIZA_DOMAIN_MIGRATION_2026_12_07.md for the cutover evidence and gates.
 
 Publish the reviewed wording at siza.com.au's exact policy/support URLs and align
 CommunityConnect aliases and the account-deletion page. Confirm the actual

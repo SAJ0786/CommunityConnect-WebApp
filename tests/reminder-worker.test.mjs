@@ -9,7 +9,7 @@ async function worker() {
   vm.runInNewContext(source,{
     URL,encodeURIComponent,importScripts(){},
     firebase:{initializeApp(){},messaging:()=>({onBackgroundMessage:handler=>{receive=handler;}})},
-    self:{location:{origin:'https://communityconnect.siza.info'},
+    self:{location:{origin:'https://communityconnect.siza.com.au'},
       addEventListener:(name,handler)=>listeners.push([name,handler]),
       registration:{showNotification:async(...args)=>shown.push(args)}},
     clients:{matchAll:async()=>[],openWindow:async url=>opened.push(url)},
@@ -33,5 +33,5 @@ test('reminder click opens only the local event route and cannot follow an injec
   for(const [,handler] of context.listeners) { handler(event); if(stopped)break; }
   await Promise.all(tasks);
   assert.equal(closed,true);
-  assert.deepEqual(context.opened,['https://communityconnect.siza.info/?event=event%2Fa%20%26%20b']);
+  assert.deepEqual(context.opened,['https://communityconnect.siza.com.au/?event=event%2Fa%20%26%20b']);
 });

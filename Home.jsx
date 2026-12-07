@@ -260,7 +260,7 @@ export default function Home({ events, user, profile, setPage, setEditingEvent, 
                     e.hijriDate ? `🌙 *Hijri:* ${e.hijriDate}` : '',
                     e.speakerName ? `🎤 *Speaker:* ${e.speakerName}` : '',
                     e.audienceType ? `👥 ${e.audienceType}` : '',
-                    '', '_Shared via Community Events Australia_', '_communityevents.siza.info_',
+                    '', '_Shared via Community Events Australia_', '_communityconnect.siza.com.au_',
                   ].filter(Boolean).join('\n'));
                 }
               }}

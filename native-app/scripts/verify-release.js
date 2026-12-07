@@ -163,11 +163,11 @@ if (!legalConfig.includes("LEGAL_DOCUMENT_VERSION = '2026-09-08-community-connec
   throw new Error('The in-app legal acceptance version or SIZA support address is not the published launch version.');
 }
 for (const requiredUrl of [
-  'https://siza.info/privacy.html?source=native',
-  'https://siza.info/terms.html?source=native',
-  'https://siza.info/support.html?source=native',
-  'https://siza.info/delete-account.html?source=native',
-  'https://siza.info/docs/user-guide.html?source=native',
+  'https://siza.com.au/privacy.html?source=native',
+  'https://siza.com.au/terms.html?source=native',
+  'https://siza.com.au/support.html?source=native',
+  'https://siza.com.au/delete-account.html?source=native',
+  'https://siza.com.au/docs/user-guide.html?source=native',
 ]) {
   if (!legalConfig.includes(requiredUrl)) throw new Error(`Missing canonical SIZA.info documentation URL: ${requiredUrl}`);
 }

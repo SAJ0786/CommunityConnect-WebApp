@@ -38,7 +38,7 @@ export default function AccountMenu({ open, onClose, directory = false, profile,
   const select = async key => {
     if (key === 'help') { setHelp(value => !value); return; }
     if (key === 'share-app') {
-      const url = 'https://communityconnect.siza.info/';
+      const url = 'https://communityconnect.siza.com.au/';
       try {
         if (navigator.share) await navigator.share({ title: 'Community Connect Australia', url });
         else { await navigator.clipboard.writeText(url); setNotice('App link copied.'); }

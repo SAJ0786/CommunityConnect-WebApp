@@ -43,7 +43,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends Activity {
-    static final String APP_URL = "https://communityevents.siza.info";
+    static final String APP_URL = "https://communityconnect.siza.com.au";
     private static final int PERMISSION_REQUEST = 201;
 
     private WebView webView;
@@ -165,7 +165,7 @@ public class MainActivity extends Activity {
     private String resolveInitialUrl() {
         Intent intent = getIntent();
         Uri data = intent != null ? intent.getData() : null;
-        if (data != null && "communityevents.siza.info".equalsIgnoreCase(data.getHost())) {
+        if (data != null && ("communityconnect.siza.com.au".equalsIgnoreCase(data.getHost()) || "communityevents.siza.info".equalsIgnoreCase(data.getHost()))) {
             return data.toString();
         }
         return APP_URL;
@@ -647,7 +647,7 @@ public class MainActivity extends Activity {
             if (uri == null) return false;
             String scheme = uri.getScheme();
             String host = uri.getHost();
-            if ("https".equalsIgnoreCase(scheme) && "communityevents.siza.info".equalsIgnoreCase(host)) {
+            if ("https".equalsIgnoreCase(scheme) && ("communityconnect.siza.com.au".equalsIgnoreCase(host) || "communityevents.siza.info".equalsIgnoreCase(host))) {
                 return false;
             }
             try {

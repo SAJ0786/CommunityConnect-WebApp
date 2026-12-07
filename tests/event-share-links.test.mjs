@@ -8,5 +8,5 @@ test('individual event links target a card, contain no recipient identity and di
   assert.ok(!link.includes('recipient=')&&!link.includes('form='));
  }
  assert.equal(eventShareLink({id:'bad/id'}),'');
- for(const link of ['https://evil.test/?event=id','http://communityconnect.siza.info/?event=id','https://communityconnect.siza.info/?event=../id','https://communityconnect.siza.info/?event=a&registration=b','https://communityconnect.siza.info/app?event=id'])assert.equal(parseEventShareLink(link),null);
+ for(const link of ['https://evil.test/?event=id','http://communityconnect.siza.com.au/?event=id','https://communityconnect.siza.com.au/?event=../id','https://communityconnect.siza.com.au/?event=a&registration=b','https://communityconnect.siza.com.au/app?event=id'])assert.equal(parseEventShareLink(link),null);
 });

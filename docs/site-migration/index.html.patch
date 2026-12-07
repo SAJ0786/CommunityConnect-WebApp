@@ -1,0 +1,11 @@
+--- a/index.html
++++ b/index.html
+@@ -28 +28 @@
+-        <a class="nav-cta" href="https://download.communityevents.siza.info" target="_blank" rel="noopener">Download page</a>
++        <a class="nav-cta" href="https://communityconnect.siza.com.au/download" target="_blank" rel="noopener">Download page</a>
+@@ -44 +44 @@
+-            <a class="btn btn-primary" href="https://download.communityevents.siza.info" target="_blank" rel="noopener">Open download page</a>
++            <a class="btn btn-primary" href="https://communityconnect.siza.com.au/download" target="_blank" rel="noopener">Open download page</a>
+@@ -184 +184 @@
+-              <p class="roadmap-description">Upgrade the existing Events web app with the latest native-app features and introduce Business Directory at <span class="roadmap-domain">communityconnect.siza.info</span>. Sign in once and switch between both experiences.</p>
++              <p class="roadmap-description">Upgrade the existing Events web app with the latest native-app features and introduce Business Directory at <span class="roadmap-domain">communityconnect.siza.com.au</span>. Sign in once and switch between both experiences.</p>

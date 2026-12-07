@@ -47,7 +47,7 @@ test('revoked subscription stays revoked; polling does not create new legacy sub
  h.data.delete('calendarSubscriptions/member');assert.doesNotMatch((await h.feed()).body,/BEGIN:VEVENT/);assert.equal(h.data.has('calendarSubscriptions/member'),false);
 });
 test('new links are random hashed secrets, account-bound and cannot opt into legacy UID access',async()=>{
- const h=harness();h.data.delete('calendarSubscriptions/member');const first=await h.create({...request,data:{uid:'other',city:'melbourne'}});const secret=new URL(first.url).searchParams.get('s');assert.equal(secret.length,43);assert.ok(!first.url.includes('member'));
+ const h=harness();h.data.delete('calendarSubscriptions/member');const first=await h.create({...request,data:{uid:'other',city:'melbourne'}});assert.equal(new URL(first.url).origin,'https://communityconnect.siza.com.au');const secret=new URL(first.url).searchParams.get('s');assert.equal(secret.length,43);assert.ok(!first.url.includes('member'));
  assert.equal(h.data.get('calendarSubscriptions/member').legacyEnabled,false);assert.doesNotMatch((await h.feed()).body,/BEGIN:VEVENT/);
  const records=[...h.data].filter(([p])=>p.startsWith('calendarFeedTokens/'));assert.equal(records.length,1);assert.ok(!JSON.stringify(records).includes(secret));assert.equal(records[0][1].uid,'member');
  assert.match((await h.feed({s:secret})).body,/Test Host/);records[0][1].active=false;assert.doesNotMatch((await h.feed({s:secret})).body,/BEGIN:VEVENT/);

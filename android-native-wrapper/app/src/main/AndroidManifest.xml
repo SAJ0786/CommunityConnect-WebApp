@@ -44,6 +44,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="communityconnect.siza.com.au" />
                 <data android:scheme="https" android:host="communityevents.siza.info" />
             </intent-filter>
         </activity>
