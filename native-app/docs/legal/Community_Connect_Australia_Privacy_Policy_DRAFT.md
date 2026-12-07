@@ -1,11 +1,11 @@
-# Community Connect Australia Privacy Policy — publication candidate
+# Community Connect Australia Privacy Policy
 
-Status: prepared 7 December 2026; not yet published. Candidate version: `2026-12-07-community-connect`.
+Published and verified: 8 December 2026. Version: `2026-12-08-community-connect`.
 
-Source: the matching `public/privacy.html` in CommunityConnect-WebApp. The HTML contains the proposed published wording. The selected policy home is https://siza.com.au. Acceptance versions remain unchanged until coordinated publication; this local candidate has not been published.
+Live URL: https://siza.com.au/privacy.html. The matching siza.info alias serves the same revision. The filename retains DRAFT for existing release-tool references; this text is the published revision.
 
-**Effective Date:** 20 October 2026 | **Last Updated:** 7 December 2026
-**Document version:** 2026-12-07-community-connect
+**Effective Date:** 20 October 2026 | **Last Updated:** 8 December 2026
+**Document version:** 2026-12-08-community-connect
 
 This policy explains how Community Connect Australia handles personal information across its Events and Business Directory services on web, PWA, Android, iOS and Windows. Features described as being prepared are not currently available for general use.
 
@@ -68,7 +68,7 @@ Optional event notes are displayed on expanded event cards and included in gener
 
 ### Invitation-only events being prepared
 
-As at 7 December 2026, invitation-only event access and automated WhatsApp invitations are being prepared and are not enabled for general use. When enabled, an organiser may save up to 50 selected Australian mobile numbers per event. Contact access will be optional and numbers may instead be entered manually. Saving a list will not itself send a message or grant marketing permission.
+As at 8 December 2026, invitation-only event access and automated WhatsApp invitations are being prepared and are not enabled for general use. When enabled, an organiser may save up to 50 selected Australian mobile numbers per event. Contact access will be optional and numbers may instead be entered manually. Saving a list will not itself send a message or grant marketing permission.
 
 The intended access flow requires an invited person to sign in with the invited number and complete their profile before viewing confidential details. A forwarded invitation link alone will not grant access. The organiser and authorised administrators may manage information within their permitted scope; invitees may view their own attendance response and authorised event details. The list and individual responses will not be a public attendee directory. Other recipients can still copy information they receive, so confidentiality cannot be guaranteed.
 

@@ -55,7 +55,7 @@ test('listing submission persists terms and strips forged authority fields', asy
   const { id } = await gateway.action('business.save', { ...payload, ownerId: 'attacker', status: 'approved' });
   const record = records.get(`businesses/${id}`);
   assert.equal(record.ownerId, 'review-member'); assert.equal(record.status, 'pending');
-  assert.equal(record.listingTermsVersion, '2026-09-08-community-connect');
+  assert.equal(record.listingTermsVersion, '2026-12-08-community-connect');
   assert.ok(Date.parse(record.listingConsentAtClient));
   assert.equal(record.abnVerified, false);
   assert.equal(record.role, undefined);

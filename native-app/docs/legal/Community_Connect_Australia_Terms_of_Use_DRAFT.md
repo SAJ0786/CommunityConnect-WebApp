@@ -1,11 +1,11 @@
-# Community Connect Australia Terms of Use — publication candidate
+# Community Connect Australia Terms of Use
 
-Status: prepared 7 December 2026; not yet published. Candidate version: `2026-12-07-community-connect`.
+Published and verified: 8 December 2026. Version: `2026-12-08-community-connect`.
 
-Source: the matching `public/terms.html` in CommunityConnect-WebApp. The HTML contains the proposed published wording. The selected policy home is https://siza.com.au. Acceptance versions remain unchanged until coordinated publication; this local candidate has not been published.
+Live URL: https://siza.com.au/terms.html. The matching siza.info alias serves the same revision. The filename retains DRAFT for existing release-tool references; this text is the published revision.
 
-**Effective Date:** 20 October 2026 | **Last Updated:** 7 December 2026
-**Document version:** 2026-12-07-community-connect
+**Effective Date:** 20 October 2026 | **Last Updated:** 8 December 2026
+**Document version:** 2026-12-08-community-connect
 
 By accessing or using Community Connect Australia, including its Events and Business Directory services, you agree to these Terms and the Privacy Policy.
 
@@ -66,7 +66,7 @@ No privacy label can prevent a recipient from further sharing information they l
 
 ### Invitation-only events being prepared
 
-As at 7 December 2026, invitation-only access and automated WhatsApp invitations are not enabled for general use. When made available, personal invitation-only events may use up to 50 selected Australian mobile numbers. You must have authority to supply each number and must not use purchased, scraped or unauthorised contact lists. Contact access will be optional, manual entry will be available, and only selected numbers will be submitted to the invitation service.
+As at 8 December 2026, invitation-only access and automated WhatsApp invitations are not enabled for general use. When made available, personal invitation-only events may use up to 50 selected Australian mobile numbers. You must have authority to supply each number and must not use purchased, scraped or unauthorised contact lists. Contact access will be optional, manual entry will be available, and only selected numbers will be submitted to the invitation service.
 
 Saving an invitee list will not itself send messages. Inclusion in a list does not establish the recipient's consent to WhatsApp messages. Invitees must use the invited number to authenticate and complete the required profile; a forwarded link alone will not authorise access. Saved lists may allow additions without individual removal in the first version; contact support for a privacy or correction request. Organisers must obtain any required permission before making a confidential event public. Information already seen or manually shared by a recipient cannot be recalled.
 

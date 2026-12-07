@@ -36,7 +36,7 @@ test('registration payload sends only contact and consent, never client authorit
   assert.equal(data.email, 'admin@example.com');
   assert.equal(data.fullName, 'Test Member');
   assert.deepEqual(Object.keys(data).sort(), ['defaultCity', 'email', 'fullName', 'legalVersion', 'privacyAccepted', 'termsAccepted']);
-  assert.equal(data.legalVersion, '2026-09-08-community-connect');
+  assert.equal(data.legalVersion, '2026-12-08-community-connect');
 });
 
 test('registration requires a verified mobile, valid details and explicit consent', () => {

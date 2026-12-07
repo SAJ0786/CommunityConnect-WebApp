@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import ScrollView from './KeyboardAwareScrollView';
 import { colors, radius, shadow, spacing } from '../theme';
-import { LEGAL_DOCUMENT_VERSION, LEGAL_URLS, SIZA_WEBSITE_URL, SUPPORT_EMAIL } from '../config/legal';
+import { LEGAL_URLS, SIZA_WEBSITE_URL, SUPPORT_EMAIL } from '../config/legal';
 import { cityLabel, DEFAULT_CITY, normalizeCity } from '../utils/cities';
 import CitySelector from './CitySelector';
 import { SupportModal } from './SupportForm';
@@ -180,11 +180,6 @@ export default function ProfileScreen({
       fullName: name,
       email,
       defaultCity,
-      privacyAccepted: true,
-      privacyPolicyVersion: LEGAL_DOCUMENT_VERSION,
-      termsAccepted: true,
-      termsVersion: LEGAL_DOCUMENT_VERSION,
-      legalAcceptedAtClient: new Date().toISOString(),
     });
     if (saved !== false) {
       setEditingProfile(false);

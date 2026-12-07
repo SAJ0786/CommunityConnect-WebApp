@@ -158,7 +158,7 @@ for (const backgroundMode of ['audio', 'voip']) {
 }
 requireFile('docs/legal/Community_Connect_Australia_Privacy_Policy_DRAFT.md');
 requireFile('docs/legal/Community_Connect_Australia_Terms_of_Use_DRAFT.md');
-if (!legalConfig.includes("LEGAL_DOCUMENT_VERSION = '2026-09-08-community-connect'") ||
+if (!legalConfig.includes("LEGAL_DOCUMENT_VERSION = '2026-12-08-community-connect'") ||
     !legalConfig.includes("SUPPORT_EMAIL = 'support@siza.info'")) {
   throw new Error('The in-app legal acceptance version or SIZA support address is not the published launch version.');
 }
