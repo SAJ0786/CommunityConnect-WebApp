@@ -103,7 +103,7 @@ export default function EventFilters({ events, onChange, upcomingOnlyOnEmpty = f
     <div className="native-filter-grid">
       {choices('Event type', eventType, setEventType, 'eventType', [option('', 'All event types'), ...eventTypes.map(value => option(value))])}
       {choices('Audience type', audienceType, setAudienceType, 'audienceType', [option('', 'All audiences'), ...['Gents only', 'Ladies only', 'Kids only', 'Family Event'].map(value => option(value))])}
-      {choices('Organiser type', organiser, setOrganiser, 'organiser', [option('', 'All'), option('centre', 'Centre'), option('private', 'Private')])}
+      {choices('Organiser type', organiser, setOrganiser, 'organiser', [option('', 'All'), option('centre', 'Centre'), option('private', 'Personal')])}
       {choices('Host name', hostName, setHostName, 'hostName', [option('', 'All hosts'), ...hostNames.map(value => option(value))])}
       {choices('Suburb', suburb, setSuburb, 'suburb', [option('', 'All suburbs'), ...suburbs.map(value => option(value))])}
       {choices('Time period', period, setPeriod, 'period', [option('', 'All upcoming'), option('yesterday', 'Yesterday'), option('today', 'Today'), option('week', 'Next 7 days'), option('month', 'Next 30 days')])}

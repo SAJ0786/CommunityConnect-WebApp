@@ -1,3 +1,4 @@
+import { PRIVATE_EVENTS_ENABLED } from '../config/releaseGates.mjs';
 import BackControl from '../components/BackControl';
 import UserTransferPicker from '../components/UserTransferPicker';
 import ExperienceSwitch from '../components/ExperienceSwitch';
@@ -1334,7 +1335,7 @@ export default function AdminDashboard({ events, user, profile, setPage, setEdit
     { key: 'recurring', label: 'Recurring', value: eventSummarySource.filter(eventIsRecurring).length },
     { key: 'legacySeries', label: 'Old Series', value: eventSummarySource.filter(e => eventIsAnySeries(e) && !eventIsRecurring(e)).length },
     { key: 'centre', label: 'Centre Events', value: eventSummarySource.filter(e => e.organiserType === 'centre').length },
-    { key: 'private', label: 'Private Events', value: eventSummarySource.filter(e => e.organiserType === 'private').length },
+    { key: 'private', label: 'Personal Events', value: eventSummarySource.filter(e => e.organiserType === 'private').length },
   ];
 
   const renderSummaryPanels = (panels, activeKey, onClick) => (
@@ -1373,6 +1374,7 @@ export default function AdminDashboard({ events, user, profile, setPage, setEdit
   return (
     <div className="cc-events-admin">
       <header className="cc-admin-header"><p>{profile?.fullName || user?.email} · <RoleBadge role={profile?.role}/></p><p>{isSuperAdmin ? 'All locations' : adminCity} · Events</p></header>
+      {PRIVATE_EVENTS_ENABLED && <button onClick={()=>setPage('private-management')}>Invitation-only events · admin management</button>}
       {tab === 'overview' ? <AdminActionPanels groups={adminGroups} onSelect={setTab}/> : <nav className="cc-admin-tool-nav" aria-label="Admin tools"><BackControl onClick={() => setTab('overview')} label="Admin Dashboard"/><span>{adminGroups.flatMap(group => group.items).find(item => item[0] === tab)?.[1]}</span></nav>}
 
       {tab === 'troubleshooting' && <DiagnosticsRegister user={user} profile={profile}/>}

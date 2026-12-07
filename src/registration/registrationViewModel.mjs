@@ -1,6 +1,6 @@
 import { createDraft, validateDraft, registrationFields } from './prototypeModel.mjs';
 
-const EVENT_DETAIL_FIELDS = ['hostName', 'organiserType', 'organiserId', 'organiserName', 'organisationType', 'isOnBehalfOf',
+const EVENT_DETAIL_FIELDS = ['visibility','hostName', 'organiserType', 'organiserId', 'organiserName', 'organisationType', 'isOnBehalfOf',
   'eventSubject', 'audienceType', 'speakerName', 'reciters', 'timeMode', 'prayerName', 'prayerLabel',
   'prayerOffsetMinutes', 'prayerTimeZone', 'hijriDate', 'enteredAsHijri', 'hijriDay', 'hijriMonth', 'hijriYear'];
 const pickDetails = event => Object.fromEntries(EVENT_DETAIL_FIELDS.filter(key => event[key] !== undefined).map(key => [key, event[key]]));
@@ -11,14 +11,14 @@ export function registrationReviewDetail(detail) {
 }
 
 export function registrationEventForm(draft) {
-  return { ...pickDetails(draft), hostPhone: draft.hostPhone || '', hostContactOptional: draft.hostContactOptional || '',
+  return { ...pickDetails(draft), invitedNumbers:draft.invitedNumbers || [], hostPhone: draft.hostPhone || '', hostContactOptional: draft.hostContactOptional || '',
     eventDate: draft.date, startTime: draft.startTime || '', endTime: draft.endTime || '',
     eventType: draft.eventType, customEventType: draft.customEventType || '', notes: draft.notes || '',
     address: draft.venue || { fullAddress: draft.address || '' } };
 }
 
 export function registrationDraftFromEventForm(draft, form) {
-  return { ...draft, ...pickDetails(form), hostPhone: form.hostPhone || '', hostContactOptional: form.hostContactOptional || '',
+  return { ...draft, ...pickDetails(form), invitedNumbers:form.invitedNumbers || draft.invitedNumbers || [], hostPhone: form.hostPhone || '', hostContactOptional: form.hostContactOptional || '',
     date: form.eventDate, startTime: form.startTime || '', endTime: form.endTime || '',
     eventType: form.eventType, customEventType: form.customEventType || '', notes: form.notes || '',
     venue: form.address, address: form.address?.fullAddress || '',

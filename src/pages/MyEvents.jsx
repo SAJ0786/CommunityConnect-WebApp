@@ -1,3 +1,4 @@
+import { PRIVATE_EVENTS_ENABLED } from '../config/releaseGates.mjs';
 import { registrationUnavailable } from '../registration/registrationStatus.mjs';
 import React, { useState, useEffect } from 'react';
 import EventCard from '../components/EventCard';
@@ -74,6 +75,7 @@ export default function MyEvents({ user, profile, setPage, setEditingEvent, hand
 
   return (
     <>
+      {PRIVATE_EVENTS_ENABLED && <button onClick={()=>setPage('private-hosting')}>Invitation-only events I host</button>}
       <ExperienceSwitch label="My Events event type" options={[
         {id:'my-type-all',label:'All events',icon:'📅',selected:!registrationOnly,controls:'my-event-list',onClick:()=>{setTypeSelection({uid:user.uid,registrationOnly:false});setExpandedId(null);}},
         {id:'my-type-registration',label:'Registration only',icon:'📋',selected:Boolean(registrationOnly),controls:'my-event-list',onClick:()=>{setTypeSelection({uid:user.uid,registrationOnly:true});setExpandedId(null);}},

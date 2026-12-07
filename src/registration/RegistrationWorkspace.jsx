@@ -1,4 +1,5 @@
 import BackControl from '../components/BackControl';
+import RegistrationInvitationPanel from '../invitations/RegistrationInvitationPanel';
 import React, { useEffect, useRef, useState } from 'react';
 import { EVENT_TYPES } from '../utils/constants';
 import { cityLabel } from '../utils/cities';
@@ -201,6 +202,7 @@ export default function RegistrationWorkspace({ api, enabled = false, user, prof
   if (obscured) return <section className="card"><p>Private registration details are hidden while the app is inactive.</p></section>;
   return <main className="registration-workspace" aria-label="Event registration"><PagePanel page="registration" title={pageTitle} subtitle={`${cityLabel(city)} · Manage your event registration securely.`} onBack={onBack} backLabel="Back to Events" backDisabled={busy}/>
     <div className="registration-actions registration-toolbar">{!operationsOnly && <button className="btn-light" disabled={busy} onClick={() => list(scope)}>Event list</button>}{currentId.current && <button disabled={busy} onClick={() => open(currentId.current, operationsOnly ? initialAction : undefined)}>Reload current status</button>}</div>
+    {detail?.event.visibility==='invitation-only' && detail.event.ownerUid===user?.uid && <RegistrationInvitationPanel event={detail.event} api={api} onReload={()=>open(detail.event.id,initialAction)}/>}
     {busy && <p className="registration-notice" role="status">Loading registration details…</p>}{notice && <p className="registration-notice" role="status">{notice}</p>}
     {confirm && <section className="registration-confirm" aria-label={confirm.title}><h2>{confirm.title}</h2><p>{confirm.description}</p><div className="registration-actions"><button disabled={busy} onClick={() => setConfirm(null)}>Cancel</button><button className="registration-primary" disabled={busy} onClick={() => { const action = confirm.action; setConfirm(null); run(action); }}>Confirm {confirm.title.toLowerCase()}</button></div></section>}
     {stage === 'list' && !operationsOnly && <><nav className="registration-actions" aria-label="Registration lists"><button disabled={busy} onClick={() => list('public')}>Browse events</button>{member && <><button disabled={busy} onClick={() => list('attending')}>My registrations</button><button disabled={busy} onClick={() => list('mine')}>My hosted events</button></>}{admin && <button disabled={busy} onClick={() => list('review')}>Review city events</button>}<button disabled={busy} onClick={() => edit(true)}>Create registration event</button></nav>

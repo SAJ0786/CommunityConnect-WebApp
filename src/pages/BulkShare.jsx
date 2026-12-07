@@ -55,7 +55,7 @@ function buildMessage(selectedEvents, profile, uid, messageTitle, messageMode = 
     const location = privacy.showFullAddress ? fullAddress : suburbOnly;
     const locationLabel = privacy.showFullAddress ? 'Location' : 'Suburb';
     const audience = event.audienceType === 'Mixed Audience' ? 'Family Event' : event.audienceType;
-    const eventCategory = event.organiserType === 'private' ? 'Private Event' : 'Centre Event';
+    const eventCategory = event.organiserType === 'private' ? 'Personal Event' : 'Centre Event';
 
     lines.push(`*${event.eventType}${event.eventSubject ? ' - ' + event.eventSubject : ''}*`);
     if (audience) lines.push(`*${audience}*`);

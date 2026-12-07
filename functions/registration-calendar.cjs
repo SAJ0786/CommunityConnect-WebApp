@@ -13,7 +13,7 @@ function utc(value) {
   return new Date(value).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 }
 exports.registrationCalendarLines = (id, event, { escape, stamp }) => {
-  if (event.status !== 'approved' || event.deletedAt || event.hidden) return [];
+  if (event.visibility === 'invitation-only' || event.status !== 'approved' || event.deletedAt || event.hidden) return [];
   const date = calendarDate(event.date);
   const lines = ['BEGIN:VEVENT', `UID:registration-${escape(id)}@community-events`, `DTSTAMP:${stamp}`];
   if (event.startTime) {

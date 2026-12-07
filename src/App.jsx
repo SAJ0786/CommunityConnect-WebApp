@@ -8,7 +8,9 @@ import { auth, firebaseConfigured, functions } from './firebase/firebase';
 import { ensureUserProfile, completeMemberProfile, updateProfile } from './services/userService';
 import { deleteEvent, getActiveEvents, listenLiveEvents } from './services/eventService';
 import { saveNativePushToken, startForegroundPushNotifications, syncGrantedNotificationToken } from './services/notificationService';
-import { REGISTRATION_ENABLED } from './config/releaseGates.mjs';
+import { REGISTRATION_ENABLED, PRIVATE_EVENTS_ENABLED } from './config/releaseGates.mjs';
+import { privateEvents } from './invitations/client.mjs';
+const PrivateEventsWorkspace=React.lazy(()=>import('./invitations/PrivateEventsWorkspace'));
 import { registrationEntry } from './registration/registrationLinks.mjs';
 import { createRegistrationClient } from './registration/registrationClient.mjs';
 import { accountBoundTransport } from './registration/sessionTransport.mjs';
@@ -144,6 +146,8 @@ export default function App() {
     return onSnapshot(doc(db, 'users', user.uid), snapshot => { if (snapshot.exists() && auth.currentUser?.uid === user.uid) setProfile(snapshot.data()); }, () => {});
   }, [user?.uid, user?.isAnonymous]);
   const [registrationTarget, setRegistrationTarget] = useState(null);
+  const [privateTarget,setPrivateTarget]=useState(null);
+  useEffect(()=>{if(!PRIVATE_EVENTS_ENABLED || !user?.uid || user.isAnonymous)return;let active=true;const eventId=new URLSearchParams(window.location.search).get('event');if(eventId && /^[A-Za-z0-9_-]{1,128}$/.test(eventId))privateEvents.get(eventId).then(()=>{if(active){setPrivateTarget(eventId);setPage('invitations');}}).catch(()=>{});return()=>{active=false;};},[user?.uid]);
   const [registrationAction, setRegistrationAction] = useState('card');
   const [registrationRevision, setRegistrationRevision] = useState(0);
   const [profileVerified, setProfileVerified] = useState(false);
@@ -833,6 +837,8 @@ export default function App() {
             ? <MemberDirectory key={`${user.uid}:${directoryRevision}`} user={user} profile={profile} initialCity={selectedCity} onRegisterNavigation={registerDirectoryNavigation} onOpenNotification={openRegistrationUpdate} renderProfile={() => <Profile user={user} profile={profile} setProfile={setProfile}/>} onSignOut={logoutFromDirectory}/>
             : <BusinessDirectory key={directoryRevision} selectedCity={selectedCity} setSelectedCity={setSelectedCity} />)}
           {activePage === 'home' && eventSaveNotice && <div className="card" role="status"><p>{eventSaveNotice}</p><button className="btn-light" onClick={() => setEventSaveNotice('')}>Dismiss</button></div>}
+          {PRIVATE_EVENTS_ENABLED && !isGuest && activePage==='home' && <div className='card'><button onClick={()=>{setPrivateTarget(null);setPage('invitations');}}>My invitations</button></div>}
+          {PRIVATE_EVENTS_ENABLED && !isGuest && ['invitations','private-management','private-hosting'].includes(activePage) && <PrivateEventsWorkspace key={`${user.uid}:${activePage}:${privateTarget || 'list'}`} initialScope={activePage==='private-management'?'management':activePage==='private-hosting'?'mine':'invited'} user={user} profile={profile} initialEventId={privateTarget} registrationApi={registrationApi} onRegistration={event=>{setRegistrationTarget(event.id);setRegistrationAction('entry');setPage('registration');}} onBack={()=>{setPrivateTarget(null);setPage('home');}}/>}
           {activePage === 'home'      && <Home      {...shared} />}
           {activePage === 'search'    && <AISearch   {...shared} />}
           {activePage === 'streams'   && <StreamedVideos isGuest={isGuest} />}

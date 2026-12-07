@@ -49,6 +49,7 @@ function createStreamEventResolver({ db, HttpsError, adminCanAccessEvent }) {
     const snapshot = await ref.get();
     if (!snapshot.exists) throw new HttpsError('not-found', 'Event not found.');
     const event = snapshot.data();
+    if(event.visibility==='invitation-only')throw new HttpsError('failed-precondition','Public streaming is unavailable for invitation-only events.');
     const data = streamEventData(event, collection);
     if (collection === 'registrationEvents') {
       if (event.hidden && event.ownerUid !== request.auth.uid) throw new HttpsError('permission-denied', 'The organiser has chosen to hide this event. It is currently unavailable.');

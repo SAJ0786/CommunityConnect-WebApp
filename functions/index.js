@@ -3856,7 +3856,7 @@ async function runStaleLiveCleanup() {
   for (const docSnap of snapshots.flatMap(snapshot => snapshot.docs)) {
     const data = docSnap.data();
     const unavailableRegistration = docSnap.ref.parent.id === 'registrationEvents'
-      && (data.status !== 'approved' || data.deletedAt || data.hidden);
+      && (data.visibility === 'invitation-only' || data.status !== 'approved' || data.deletedAt || data.hidden);
     const sessionId = data.liveUrl; // liveUrl stores the nativeStream sessionId
     const startedAt = data.liveStartedAt ? new Date(data.liveStartedAt) : null;
     const hoursLive = startedAt ? (Date.now() - startedAt.getTime()) / 3600000 : 999;

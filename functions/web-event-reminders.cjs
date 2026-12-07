@@ -27,7 +27,7 @@ exports.eventStartAt = eventStartAt;
 exports.createReminderHandlers = ({ db, HttpsError, now = Date.now }) => {
   const fail = (code, message) => { throw new HttpsError(code, message); };
   const eligible = profile => profile && profile.isActive !== false && profile.active !== false && !['archived','banned','deleted'].includes(profile.accountStatus);
-  const available = (event, collection) => event && !event.hidden && !event.isLive && !event.deletedAt
+  const available = (event, collection) => event && !event.hidden && event.visibility !== 'invitation-only' && !event.isLive && !event.deletedAt
     && (collection === 'registrationEvents' ? event.status === 'approved' : !['inactive','archived','deleted','cancelled'].includes(event.status));
   const startFor = (event, collection) => {
     if (collection !== 'registrationEvents') return eventStartAt(event);

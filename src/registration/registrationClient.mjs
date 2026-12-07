@@ -7,6 +7,10 @@ export function createRegistrationClient(call, { enabled = false } = {}) {
     return response.data;
   }
   return Object.freeze({
+    invitations:(cursor=null)=>invoke('listRegistrationInvitations',{cursor}),
+    invitees:eventId=>invoke('getRegistrationInvitees',{eventId}),
+    addInvitees:(eventId,expectedRevision,numbers)=>invoke('addRegistrationInvitees',{eventId,expectedRevision,numbers}),
+    makePublic:(eventId,expectedRevision)=>invoke('makeRegistrationEventPublic',{eventId,expectedRevision,confirmation:'MAKE PUBLIC'}),
     list: ({ scope = 'public', city, cursor = null } = {}) => invoke('listRegistrationEvents', { scope, ...(city ? { city } : {}), cursor }),
     card: eventId => invoke('getRegistrationEvent', {eventId, cardOnly:true}),
     load: (eventId, includeOccurrences = false, includeSeriesReview = false) => invoke('getRegistrationEvent', { eventId, ...(includeOccurrences ? { includeOccurrences:true } : {}), ...(includeSeriesReview ? {includeSeriesReview:true} : {}) }),

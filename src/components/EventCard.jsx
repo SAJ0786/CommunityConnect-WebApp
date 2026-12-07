@@ -288,7 +288,7 @@ export default function EventCard({
     registrationRemindersEnabled: REGISTRATION_REMINDERS_ENABLED && import.meta.env.VITE_EVENT_REMINDERS_ENABLED === 'true',
     arrangeNiaz: canArrangeEventNiaz(event, user, profile, isGuest), readOnly: readOnly || registrationBusy, handlers });
   const chip = dateChip(event.eventDate);
-  const organiser = isPrivate ? 'Private' : (event.organisationType === 'org' || event.organiserCategory === 'org') ? 'Org' : 'Centre';
+  const organiser = isPrivate ? 'Personal' : (event.organisationType === 'org' || event.organiserCategory === 'org') ? 'Org' : 'Centre';
 
   return (
     <div

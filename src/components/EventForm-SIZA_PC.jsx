@@ -230,7 +230,7 @@ export default function EventForm({
         </label>
         <select value={getSelectedOrganiserValue()}
           onChange={e => handleOrganiserChange(e.target.value)}>
-          <option value="private">Private (individual host)</option>
+          <option value="private">Personal (individual host)</option>
           <option value="muhammadi">Muhammadi Welfare Association</option>
           <option value="imamhasan">Imam Hasan Centre</option>
           <option value="alamdar">Alamdar Granville</option>

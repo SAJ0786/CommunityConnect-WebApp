@@ -20,7 +20,7 @@ test('timed registration subscriptions use exact UTC instants including overnigh
   assert.throws(() => registrationCalendarLines('event', { ...timed, startAt:null }, options), /UTC instant/);
 });
 test('unapproved, hidden and deleted registration events never enter calendar feed', () => {
-  for (const changes of [{ status:'pending' }, { status:'cancelled' }, { deletedAt:'now' }, { hidden:true }]) {
+  for (const changes of [{ visibility:'invitation-only' }, { status:'pending' }, { status:'cancelled' }, { deletedAt:'now' }, { hidden:true }]) {
     assert.deepEqual(registrationCalendarLines('event', { ...base, ...changes }, options), []);
   }
   assert.throws(() => registrationCalendarLines('event', { ...base, date:'2026-02-30' }, options), /calendar date/);

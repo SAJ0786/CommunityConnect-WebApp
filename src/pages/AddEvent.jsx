@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import EventForm from '../components/EventForm';
 import AddRecurringEvent from './AddRecurringEvent';
+import { privateEvents } from '../invitations/client.mjs';
+import { classifyMetroArea } from '../utils/cities';
 import { createEvent } from '../services/eventService';
 import { REGISTRATION_ENABLED } from '../config/releaseGates.mjs';
 import { isAdminRole } from '../utils/permissions';
@@ -9,6 +11,7 @@ import '../styles/add-event.css';
 export default function AddEvent({ user, profile, onSaved, setPage, events = [], initialEvent = null }) {
   const [mode, setMode] = useState(initialEvent ? 'single' : '');
   const [saving, setSaving] = useState(false);
+  const privateKey=useRef(`private-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   const pending = useRef(false), committed = useRef(false);
   const [saved, setSaved] = useState(false);
   const canCreateRecurring = isAdminRole(profile?.role);
@@ -30,7 +33,8 @@ export default function AddEvent({ user, profile, onSaved, setPage, events = [],
     if (pending.current || committed.current) return;
     pending.current = true; setSaving(true);
     try {
-      await createEvent(event, user, profile);
+      if(event.visibility==='invitation-only')await privateEvents.save({createKey:privateKey.current,draft:{...event,metroArea:classifyMetroArea(event.address)},numbers:event.invitedNumbers});
+      else await createEvent(event, user, profile);
       committed.current = true; setSaved(true);
     } catch (e) {
       alert('Error saving event: ' + e.message);

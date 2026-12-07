@@ -84,8 +84,10 @@ service cloud.firestore {
     match /events/{eventId} {
       allow read:           if isRegistered();
       allow create:         if isRegistered()
+                               && request.resource.data.get('visibility', 'public') == 'public'
                                && request.resource.data.createdByUserId == request.auth.uid;
       allow update:         if isRegistered()
+                               && request.resource.data.get('visibility', 'public') == 'public'
                                && (resource.data.createdByUserId == request.auth.uid
                                    || (resource.data.get('hidden', false) == false
                                        && request.resource.data.get('hidden', false) == false))
@@ -512,6 +514,7 @@ service cloud.firestore {
         : event.get('createdByUid', '') != '' ? event.createdByUid : event.get('userId', '');
       return data.get('eventCollection', 'events') in ['events', 'registrationEvents']
         && data.hostUid == host && event.get('hidden', false) == false
+        && event.get('visibility', 'public') == 'public'
         && (!registration || (event.get('status', '') == 'approved' && event.get('deletedAt', null) == null))
         && !(event.get('status', 'active') in ['inactive', 'archived', 'deleted', 'cancelled']);
     }
@@ -742,5 +745,15 @@ service cloud.firestore {
     match /editSessions/{docId} {
       allow read, write: if false;
     }
+    // Private invitation content and phone indexes are server-only.
+    match /invitationOnlyEvents/{path=**} { allow read, write: if false; }
+    match /privateEventRecipients/{path=**} { allow read, write: if false; }
+    match /privateEventMaintenance/{path=**} { allow read, write: if false; }
+    match /privateEventLimits/{path=**} { allow read, write: if false; }
+    match /registrationInvitationLists/{path=**} { allow read, write: if false; }
+    match /registrationInvitees/{path=**} { allow read, write: if false; }
+    match /whatsappInvitationLists/{path=**} { allow read, write: if false; }
+    match /whatsappInvitationOutbox/{path=**} { allow read, write: if false; }
+    match /whatsappInvitationConsent/{path=**} { allow read, write: if false; }
   }
 }

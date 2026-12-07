@@ -1,4 +1,6 @@
 import EventPosterPicker from './EventPosterPicker';
+import InviteePicker from '../invitations/InviteePicker';
+import { PRIVATE_EVENTS_ENABLED } from '../config/releaseGates.mjs';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import ReciterFields from './ReciterFields';
 import HijriDatePicker from './HijriDatePicker';
@@ -23,9 +25,10 @@ export default function EventForm({
   initialEvent, onSubmit, submitLabel = null,
   user, profile, existingEvents = EMPTY_EVENTS,
   seriesMode = false, saving = false, submitDisabled = false, onCancel = null, initialDate = '',
-  registrationMode = false, posterControls = null, registrationSections = {}, notesMaxLength = 500
+  invitationModeEnabled = PRIVATE_EVENTS_ENABLED && !seriesMode, registrationMode = false, posterControls = null, registrationSections = {}, notesMaxLength = 500
 }) {
   const id = useId();
+  const [invitees,setInvitees]=useState(initialEvent?.invitedNumbers || []);
   const submittingRef = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const userName  = profile?.fullName  || user?.displayName || user?.email?.split('@')[0] || '';
@@ -48,6 +51,7 @@ export default function EventForm({
     notes:               '',
     audienceType:        'Family Event',
     isOnBehalfOf:        false,
+    visibility:initialEvent?.visibility || 'public',
     organiserType:       'private',   // 'private' | 'centre' — default always private
     hostContactOptional: '',
     address:             { fullAddress: '', street: '', suburb: '', state: 'NSW', postcode: '', latitude: null, longitude: null },
@@ -238,6 +242,7 @@ export default function EventForm({
     setForm(p => ({
       ...p,
       organiserType,
+      visibility:organiserType==='private'?p.visibility:'public',
       organiserId: selectedOrg?.id || '',
       organiserName: selectedOrg?.name || centreName || '',
       hostName: centreName || (p.isOnBehalfOf ? '' : userName),
@@ -308,7 +313,7 @@ export default function EventForm({
       // Upload the photo first if a new one was picked
       let imageUrl = form.imageUrl || '';
       let imagePath = form.imagePath || '';
-      if (pendingFile && !registrationMode) {
+      if (pendingFile && !registrationMode && form.visibility!=='invitation-only') {
         setUploadingImg(true);
         try {
           const eventId = initialEvent?.id || `${user?.uid || 'anon'}_${Date.now()}`;
@@ -324,6 +329,8 @@ export default function EventForm({
 
       await onSubmit({
         ...form,
+        visibility:form.visibility==='invitation-only'?'invitation-only':'public',
+        ...(form.visibility==='invitation-only'?{invitedNumbers:invitees}:{}),
         hostName: getCentreName(form.organiserType) || form.hostName,
         organiserName: getCentreName(form.organiserType) || form.organiserName || '',
         imageUrl,
@@ -360,7 +367,7 @@ export default function EventForm({
       )}
 
       {/* ── Event Poster ── */}
-      {registrationMode ? posterControls : <EventPosterPicker uri={imagePreview} onChange={handlePhotoPick} onRemove={removePhoto} disabled={saving || submitting || uploadingImg} />}
+      {registrationMode ? posterControls : form.visibility==='invitation-only'?null:<EventPosterPicker uri={imagePreview} onChange={handlePhotoPick} onRemove={removePhoto} disabled={saving || submitting || uploadingImg} />}
 
       {/* On behalf of */}
       <label className="checkbox" style={{ marginBottom: 10 }}>
@@ -369,6 +376,7 @@ export default function EventForm({
         <span>I am adding this event on behalf of someone else</span>
       </label>
 
+      {invitationModeEnabled && form.organiserType==='private' && (!initialEvent?.id || initialEvent.visibility==='invitation-only') && <section><label>Who can see this event?<select value={form.visibility || 'public'} onChange={e=>setForm(current=>({...current,visibility:e.target.value}))}><option value='public'>Public</option><option value='invitation-only'>Invitation only</option></select></label><p className='small'>Invitation-only events are visible to the host, invited members and authorised administrators.</p>{form.visibility==='invitation-only'&&!registrationMode&&<p className='small'>This single-date event and its invitation list are removed 90 days after the event.</p>}{form.visibility==='invitation-only'&&!initialEvent?.id&&<InviteePicker value={invitees} onChange={setInvitees} disabled={saving || submitting}/>}</section>}
       {/* Organiser Type — private or specific organisation */}
       <div style={{ marginBottom: 14 }}>
         <label htmlFor={id + '-organiser'} style={{ display: 'block', marginBottom: 6 }}>
@@ -379,7 +387,7 @@ export default function EventForm({
         </label>
         <select id={id + '-organiser'} value={getSelectedOrganiserValue()}
           onChange={e => handleOrganiserChange(e.target.value)}>
-          <option value="private">🔒 Private (individual host)</option>
+          <option value="private">Personal (individual host)</option>
           <option value="muhammadi">🏛 Muhammadi Welfare Association</option>
           <option value="imamhasan">🏛 Imam Hasan Centre</option>
           <option value="alamdar">🏛 Alamdar Granville</option>

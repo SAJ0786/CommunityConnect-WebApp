@@ -34,6 +34,7 @@ export function listenLiveEvents(callback) {
 }
 
 export async function createEvent(event, user, profile) {
+  if(event.visibility==='invitation-only')throw Error('Private events must use the secure invitation service.');
   validateRequiredEventFields(event);
   return addDoc(collection(db, 'events'), {
     ...event,
@@ -50,6 +51,7 @@ export async function createEvent(event, user, profile) {
 }
 
 export async function updateEvent(id, event) {
+  if(event.visibility==='invitation-only')throw Error('A public event cannot become invitation only.');
   validateRequiredEventFields(event);
   return updateDoc(doc(db, 'events', id), {
     ...event,
