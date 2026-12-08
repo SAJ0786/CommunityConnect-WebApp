@@ -1,5 +1,11 @@
 # Approval-wait release checkpoint — 8 December 2026
 
+Later update: ordinary invitation-only events are now enabled in native testing
+builds 19/114 with deployed secure endpoints. See
+[the private invitation rollout](PRIVATE_INVITATIONS_TESTING.md); it supersedes
+the earlier private-feature gates/build numbers recorded below. WhatsApp sending
+and Registration Only private visibility remain off.
+
 User authorised tasks 1–5, policy publication first. User handles Git access (6).
 Automated WhatsApp sending remains disabled. Meta App Review/template approval
 is not confirmed. No public store release was made.
