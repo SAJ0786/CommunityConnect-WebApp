@@ -109,6 +109,11 @@
 
   <script>
     (function () {
+      var invitation = new URLSearchParams(window.location.search).get('invite');
+      if (/^[A-Za-z0-9_-]{1,128}\.[a-f0-9]{64}$/.test(invitation || '')) {
+        window.location.replace('/invite?invite=' + encodeURIComponent(invitation));
+        return;
+      }
       var ua = navigator.userAgent || "";
       var isIOS = /iPhone|iPad|iPod/i.test(ua);
       var isAndroid = /Android/i.test(ua);
