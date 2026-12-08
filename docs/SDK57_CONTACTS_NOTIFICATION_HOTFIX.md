@@ -36,6 +36,11 @@ per-asset request authorization from the multipart extensions, matching the
 native SDK; authorization values were never logged or saved. Older runtimes and
 the production channel were not targeted. No new store binary was needed.
 
+For the latest user-agreed design, see
+[Invitation and WhatsApp consent requirements](INVITATION_AND_WHATSAPP_CONSENT_REQUIREMENTS.md).
+That agreement supersedes the host-specific proposal below. The following is
+historical context, not the current implementation specification.
+
 Current consent guard remains sender-wide prepared v1, with live sending disabled.
 Recommended guest-facing design before enabling API invitations: optional unchecked
 host-specific opt-in naming Community Connect as sender; verified guest phone/UID,
