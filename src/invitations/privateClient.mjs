@@ -9,5 +9,6 @@ export function createPrivateEventsClient(call,{enabled=false}={}) {
     add:(eventId,expectedRevision,numbers)=>invoke('addPrivateEventGuests',{eventId,expectedRevision,numbers}),
     change:(eventId,expectedRevision,action,confirmation)=>invoke('changePrivateEvent',{eventId,expectedRevision,action,...(confirmation?{confirmation}:{})}),
     respond:(eventId,response)=>invoke('respondToPrivateEvent',{eventId,response}),
+    status:eventId=>invoke('getPrivateEventInvitationStatus',{kind:'ordinary',eventId}),
   });
 }
