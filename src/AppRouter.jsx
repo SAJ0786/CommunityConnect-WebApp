@@ -5,6 +5,7 @@ import { useCityCatalogueRefresh } from './services/cityCatalogue';
 import { directoryBrowseRoute, publicBusinessRoute } from './utils/businessRoutes.mjs';
 
 const App = lazy(() => import('./App.jsx'));
+const InvitationLanding = lazy(() => import('./invitations/InvitationLanding.jsx'));
 const PublicDirectory = lazy(() => import('./pages/PublicDirectory'));
 
 function DirectoryEntry({ route }) {
@@ -23,7 +24,7 @@ export default function AppRouter() {
   useCityCatalogueRefresh();
   const [route] = useState(() => publicBusinessRoute(window.location.pathname));
   return <Suspense fallback={<p role="status" className="directory-state">Loading Community Connect…</p>}>
-    {route ? ['directory', 'promotions'].includes(route.type) && firebaseConfigured
+    {window.location.pathname==='/invite' ? <InvitationLanding/> : route ? ['directory', 'promotions'].includes(route.type) && firebaseConfigured
       ? <DirectoryEntry route={route} />
       : <PublicDirectory route={route} /> : <App />}
   </Suspense>;

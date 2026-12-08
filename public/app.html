@@ -116,6 +116,8 @@
       var androidStore = "https://play.google.com/store/apps/details?id=info.siza.communityevents.app";
       var microsoftStore = "https://apps.microsoft.com/detail/9NDGJZHL86KJ";
       var webApp = "https://communityconnect.siza.com.au/";
+      var eventId = new URLSearchParams(window.location.search).get('event');
+      var eventQuery = /^[A-Za-z0-9_-]{1,128}$/.test(eventId || '') ? '?event=' + encodeURIComponent(eventId) : '';
       var fallback = document.getElementById("fallback");
       var fallbackText = document.getElementById("fallbackText");
       var storeLink = document.getElementById("storeLink");
@@ -127,7 +129,7 @@
       }
 
       if (isAndroid) {
-        var intentUrl = "intent://communityconnect.siza.com.au/app#Intent;scheme=https;package=info.siza.communityevents.app;S.browser_fallback_url=" + encodeURIComponent(androidStore) + ";end";
+        var intentUrl = "intent://communityconnect.siza.com.au/app" + eventQuery + "#Intent;scheme=https;package=info.siza.communityevents.app;S.browser_fallback_url=" + encodeURIComponent(androidStore) + ";end";
         storeLink.href = androidStore;
         window.location.replace(intentUrl);
         setTimeout(function () { showFallback(androidStore); }, 1200);

@@ -10,5 +10,10 @@ export function createPrivateEventsClient(call,{enabled=false}={}) {
     change:(eventId,expectedRevision,action,confirmation)=>invoke('changePrivateEvent',{eventId,expectedRevision,action,...(confirmation?{confirmation}:{})}),
     respond:(eventId,response)=>invoke('respondToPrivateEvent',{eventId,response}),
     status:eventId=>invoke('getPrivateEventInvitationStatus',{kind:'ordinary',eventId}),
+    invitationLink:eventId=>invoke('getEventInvitationLink',{eventId}),
+    preview:invite=>invoke('getEventInvitationPreview',{invite}),
+    guest:invite=>invoke('getEventInvitationGuest',{invite}),
+    latestJoined:()=>invoke('getMyLatestJoinedEvent',{}),
+    join:(invite,{accepted=true,whatsappAllowed=false}={})=>invoke('joinEventInvitation',{invite,accepted,whatsappAllowed,joinVersion:'guest-going-v1',noticeVersion:'whatsapp-event-reminders-v1'}),
   });
 }
