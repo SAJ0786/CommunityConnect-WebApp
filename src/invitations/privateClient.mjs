@@ -1,5 +1,6 @@
 // Shared native/web contract. The SDK adapters supply Auth/App Check; the server
-// alone decides ownership and access. Sending is deliberately absent.
+// alone decides ownership, consent and sending readiness. No caller identity,
+// provider settings or message text can enter invitation requests.
 export function createPrivateEventsClient(call,{enabled=false}={}) {
   const invoke=async(name,data)=>{if(!enabled)throw Error('Private events are not available in this release.');return (await call(name,data)).data;};
   return Object.freeze({
@@ -11,6 +12,8 @@ export function createPrivateEventsClient(call,{enabled=false}={}) {
     respond:(eventId,response)=>invoke('respondToPrivateEvent',{eventId,response}),
     status:eventId=>invoke('getPrivateEventInvitationStatus',{kind:'ordinary',eventId}),
     invitationLink:eventId=>invoke('getEventInvitationLink',{eventId}),
+    findInvitees:({source='contacts',numbers=[],cursor=null}={})=>invoke('findWhatsAppInvitees',{source,...(source==='contacts'?{numbers}:{cursor})}),
+    inviteMembers:(eventId,numbers)=>invoke('inviteSelectedEventMembers',{eventId,numbers}),
     preview:invite=>invoke('getEventInvitationPreview',{invite}),
     guest:invite=>invoke('getEventInvitationGuest',{invite}),
     latestJoined:()=>invoke('getMyLatestJoinedEvent',{}),
