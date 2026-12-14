@@ -13,8 +13,11 @@ export function addInviteeNumbers(existing, incoming) {
   return result;
 }
 // Names remain on-device. Only selected, normalised numbers enter a submission.
-export function matchingContacts(contacts, search) {
+export function filterInviteeContacts(contacts, search) {
   const needle=String(search || '').trim().toLowerCase(),rawDigits=/^[+\d ().-]+$/.test(needle)?needle.replace(/\D/g,''):'';
   const digits=rawDigits.startsWith('04')?'61'+rawDigits.slice(1):rawDigits;
-  return contacts.filter(row=>!needle || row.name.toLowerCase().includes(needle) || digits && row.phone.replace(/\D/g,'').includes(digits)).slice(0,30);
+  return contacts.filter(row=>!needle || String(row.name||'').toLowerCase().includes(needle) || digits && row.phone.replace(/\D/g,'').includes(digits));
+}
+export function matchingContacts(contacts, search) {
+  return filterInviteeContacts(contacts,search).slice(0,30);
 }
