@@ -26,3 +26,17 @@ On the web app refresh/reopen, sign in using the verified mobile account, then t
 
 ## Deployment evidence
 Release IDs, verified hosted assets and Git sync are recorded below after publication. Web rollback baseline: sites/community-event-8b639/versions/fded7f9d4a452cab (8 December 2026). Previous testing OTAs retained for rollback: iOS 01a27237-5a76-73f6-af7d-30ac4347b768; Android 01a27237-5a76-717c-a9b6-01e6e725b419.
+
+### Published and verified
+
+Native source commit: `d56c48c4a70fbbf55c54f78cda05488e853c65d0`; web source commit: `4a7a64dba73b3029cb4750051d2c34ddf6fa9d41`. Both were pushed to the approved origin/main and verified before publication.
+
+- ios: testing update `01a27bd4-1915-7694-99c2-47db82963f74`, group `0882972f-db69-4391-b5ed-905e98ff6955`. Served manifest and launch-bundle SHA-256 verified; contact-review/Manage labels and preserved release flags found in the actual served bundle.
+- android: testing update `01a27bd4-1915-7697-afa7-49e5b5fbfbb6`, group `103b67b8-f557-4035-ae80-c599dfba4fa6`. Served manifest and launch-bundle SHA-256 verified; contact-review/Manage labels and preserved release flags found in the actual served bundle.
+- Web hosting version: `sites/community-event-8b639/versions/ab5ab0704760b2dc`, released `2026-12-15T22:29:47.503Z`. Canonical app domain serves the tested index, invitation workspace, contact review and create-form assets (16 exact hash matches including signed-link handoff and association files). Service worker has a fresh cache stamp and no-store headers.
+- Live selection endpoint remains ACTIVE with ordinary private events enabled and WhatsApp sending/approval gates both false. No worker or provider-sending activation was performed.
+- No new app-store binary or public native channel release. The native update is on testing only.
+
+Evidence logs, fingerprints, manifest files, browser screenshots and rollback settings are held in `C:/Users/sajja/Documents/Codex/2026-10-18/th/work/option1-*`. No access tokens, full provider secrets or address books are recorded in this release note.
+
+- Post-deployment public browser smoke passed at 390px: app shell and invitation landing mounted without uncaught JavaScript errors. Live protected actions and successful human attestation still require signed-in device acceptance; no user data or messages were changed by verification.
