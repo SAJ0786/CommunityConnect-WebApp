@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
-import { APP_CHECK_CONFIGURED, APP_CHECK_SITE_KEY } from '../config/appCheck.mjs';
+import { initializeAppCheck, ReCaptchaV3Provider, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
+import { APP_CHECK_CONFIGURED, APP_CHECK_SITE_KEY, APP_CHECK_PROVIDER } from '../config/appCheck.mjs';
 import { getAuth, GoogleAuthProvider, browserLocalPersistence, setPersistence } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
@@ -31,7 +31,8 @@ const app = initializeApp(firebaseConfig);
 // Initialised only when a public site key is configured; otherwise behaviour is unchanged.
 if (APP_CHECK_CONFIGURED) {
   try {
-    initializeAppCheck(app, { provider: new ReCaptchaV3Provider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+    const Provider = APP_CHECK_PROVIDER === 'enterprise' ? ReCaptchaEnterpriseProvider : ReCaptchaV3Provider;
+    initializeAppCheck(app, { provider: new Provider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
   } catch (e) { console.warn('App Check unavailable:', e.message); }
 }
 

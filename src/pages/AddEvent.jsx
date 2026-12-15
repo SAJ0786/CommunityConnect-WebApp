@@ -8,7 +8,7 @@ import { REGISTRATION_ENABLED } from '../config/releaseGates.mjs';
 import { isAdminRole } from '../utils/permissions';
 import '../styles/add-event.css';
 
-export default function AddEvent({ user, profile, onSaved, setPage, events = [], initialEvent = null }) {
+export default function AddEvent({ user, profile, onSaved, onPrivateSaved, setPage, events = [], initialEvent = null }) {
   const [mode, setMode] = useState(initialEvent ? 'single' : '');
   const [saving, setSaving] = useState(false);
   const privateKey=useRef(`private-${Date.now()}-${Math.random().toString(36).slice(2)}`);
@@ -33,8 +33,14 @@ export default function AddEvent({ user, profile, onSaved, setPage, events = [],
     if (pending.current || committed.current) return;
     pending.current = true; setSaving(true);
     try {
-      if(event.visibility==='invitation-only')await privateEvents.save({createKey:privateKey.current,draft:{...event,metroArea:classifyMetroArea(event.address)},numbers:event.invitedNumbers});
-      else await createEvent(event, user, profile);
+      if(event.visibility==='invitation-only'){
+        const {automaticGuests=[],personalGuests=[],invitedNumbers=[],...fields}=event;
+        const result=await privateEvents.save({createKey:privateKey.current,draft:{...fields,metroArea:classifyMetroArea(fields.address)},numbers:invitedNumbers});
+        committed.current=true;setSaved(true);
+        let notice='Invitation-only event saved. Share the invitation personally for remaining guests.';
+        if(automaticGuests.length)try{const delivery=await privateEvents.inviteMembers(result.eventId,automaticGuests);notice=delivery.sendingEnabled?delivery.queued+' invitations queued.':delivery.selected+' eligible guests saved. Automated WhatsApp sending is awaiting final setup. No messages have been sent.';}catch{notice='Event saved. Invitations could not be completed; check the guest list and retry here.';}
+        await onPrivateSaved?.({eventId:result.eventId,personalGuests,notice});return;
+      }else await createEvent(event, user, profile);
       committed.current = true; setSaved(true);
     } catch (e) {
       alert('Error saving event: ' + e.message);

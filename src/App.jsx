@@ -147,6 +147,7 @@ export default function App() {
   }, [user?.uid, user?.isAnonymous]);
   const [registrationTarget, setRegistrationTarget] = useState(null);
   const [privateTarget,setPrivateTarget]=useState(null);
+  const [privateHandoff,setPrivateHandoff]=useState(null);
   useEffect(()=>{if(!PRIVATE_EVENTS_ENABLED || !user?.uid || user.isAnonymous)return;let active=true;const eventId=new URLSearchParams(window.location.search).get('event');if(eventId && /^[A-Za-z0-9_-]{1,128}$/.test(eventId))privateEvents.get(eventId).then(()=>{if(active){setPrivateTarget(eventId);setPage('invitations');}}).catch(()=>{});return()=>{active=false;};},[user?.uid]);
   const [registrationAction, setRegistrationAction] = useState('card');
   const [registrationRevision, setRegistrationRevision] = useState(0);
@@ -694,7 +695,7 @@ export default function App() {
     setRegistrationTarget(event.id); setRegistrationAction(action); setPage('registration');
   };
   const unifiedEvents = mergePublicEvents(events, registrationFeed.events);
-  const shared     = { user, profile, events: unifiedEvents, eventsLoading: eventsLoading || registrationFeed.loading, offlineMode, setPage, setEditingEvent, handleDelete, handleCopy, isGuest, loadEvents, refreshHomeEvents, savedIds, onSaveToggle: handleSaveToggle, onStreamStart, focusEventId, setFocusEventId, selectedCity, setSelectedCity };
+  const shared     = { user, profile, events: unifiedEvents, eventsLoading: eventsLoading || registrationFeed.loading, offlineMode, setPage:next=>{if(['private-hosting','private-management'].includes(next))setPrivateTarget(null);setPage(next);}, setEditingEvent, handleDelete, handleCopy, isGuest, loadEvents, refreshHomeEvents, savedIds, onSaveToggle: handleSaveToggle, onStreamStart, focusEventId, setFocusEventId, selectedCity, setSelectedCity };
   const guestPage  = ['home','businesses','search','calendar','hijri-calendar','streams', ...(REGISTRATION_ENABLED ? ['registration'] : [])].includes(page) ? page : 'home';
   const activePage = isGuest ? guestPage : (page === 'series' ? 'add' : page);
 
@@ -837,8 +838,8 @@ export default function App() {
             ? <MemberDirectory key={`${user.uid}:${directoryRevision}`} user={user} profile={profile} initialCity={selectedCity} onRegisterNavigation={registerDirectoryNavigation} onOpenNotification={openRegistrationUpdate} renderProfile={() => <Profile user={user} profile={profile} setProfile={setProfile}/>} onSignOut={logoutFromDirectory}/>
             : <BusinessDirectory key={directoryRevision} selectedCity={selectedCity} setSelectedCity={setSelectedCity} />)}
           {activePage === 'home' && eventSaveNotice && <div className="card" role="status"><p>{eventSaveNotice}</p><button className="btn-light" onClick={() => setEventSaveNotice('')}>Dismiss</button></div>}
-          {PRIVATE_EVENTS_ENABLED && !isGuest && activePage==='home' && <div className='card'><button onClick={()=>{setPrivateTarget(null);setPage('invitations');}}>My invitations</button></div>}
-          {PRIVATE_EVENTS_ENABLED && !isGuest && ['invitations','private-management','private-hosting'].includes(activePage) && <PrivateEventsWorkspace key={`${user.uid}:${activePage}:${privateTarget || 'list'}`} initialScope={activePage==='private-management'?'management':activePage==='private-hosting'?'mine':'invited'} user={user} profile={profile} initialEventId={privateTarget} registrationApi={registrationApi} onRegistration={event=>{setRegistrationTarget(event.id);setRegistrationAction('entry');setPage('registration');}} onBack={()=>{setPrivateTarget(null);setPage('home');}}/>}
+          {PRIVATE_EVENTS_ENABLED && !isGuest && activePage==='home' && <div className='card private-actions'><button onClick={()=>{setPrivateTarget(null);setPage('invitations');}}>My invitations</button><button onClick={()=>{setPrivateTarget(null);setPage('private-hosting');}}>Events I host</button></div>}
+          {PRIVATE_EVENTS_ENABLED && !isGuest && ['invitations','private-management','private-hosting'].includes(activePage) && <PrivateEventsWorkspace key={`${user.uid}:${activePage}:${privateTarget || 'list'}`} initialScope={activePage==='private-management'?'management':activePage==='private-hosting'?(privateTarget?'manage':'mine'):'invited'} notice={privateHandoff?.ownerUid===user.uid&&privateHandoff.eventId===privateTarget?privateHandoff.notice:''} initialPersonalMembers={privateHandoff?.ownerUid===user.uid&&privateHandoff.eventId===privateTarget?privateHandoff.personalGuests||[]:[]} user={user} profile={profile} initialEventId={privateTarget} registrationApi={registrationApi} onRegistration={event=>{setRegistrationTarget(event.id);setRegistrationAction('entry');setPage('registration');}} onBack={()=>{setPrivateTarget(null);setPage('home');}}/>}
           {activePage === 'home'      && <Home      {...shared} />}
           {activePage === 'search'    && <AISearch   {...shared} />}
           {activePage === 'streams'   && <StreamedVideos isGuest={isGuest} />}
@@ -856,7 +857,7 @@ export default function App() {
           )}
 
           {REGISTRATION_ENABLED && ['registration', 'registration-create'].includes(activePage) && <RegistrationRoute key={[user?.uid, profile?.role, profile?.adminCity, selectedCity, activePage, registrationTarget, registrationAction].join(':')} user={user} profile={profile} city={selectedCity} savedIds={savedIds} onSaveToggle={handleSaveToggle} onStreamStart={onStreamStart} onCalendar={() => setPage('calendar')} isGuest={isGuest} operationsOnly initialAction={registrationAction} initialCreate={activePage === 'registration-create'} initialEventId={activePage === 'registration' ? registrationTarget : null} onSubmitted={event => { setRegistrationTarget(null); setRegistrationRevision(value => value + 1); setFocusEventId(event.id); setPage('home'); }} onBack={() => { setRegistrationTarget(null); setRegistrationRevision(value => value + 1); setPage('home'); }} onRequireSignIn={() => signOut(auth).catch(error => window.showToast?.(error.message, 'error'))}/>}
-          {!isGuest && activePage === 'add'        && <AddEvent      user={user} profile={profile} onSaved={afterSave} setPage={setPage} events={events} initialEvent={editingEvent?.id === undefined ? editingEvent : null} />}
+          {!isGuest && activePage === 'add'        && <AddEvent      user={user} profile={profile} onSaved={afterSave} onPrivateSaved={result=>{if(auth.currentUser?.uid!==user.uid)return;setPrivateHandoff({...result,ownerUid:user.uid});setPrivateTarget(result.eventId);setPage('private-hosting');}} setPage={setPage} events={events} initialEvent={editingEvent?.id === undefined ? editingEvent : null} />}
           {!isGuest && activePage === 'edit'       && <EditEvent     editingEvent={editingEvent} onSaved={afterSave} user={user} profile={profile} events={events} />}
           {!isGuest && activePage === 'my'         && <MyEvents      {...shared} />}
           {!isGuest && activePage === 'host-inbox' && <HostInbox key={`${user?.uid}-${hostInboxThreadId}`} user={user} initialThreadId={hostInboxThreadId} />}

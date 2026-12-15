@@ -18,3 +18,10 @@ test('release rejects a placeholder Firebase API key without exposing it', () =>
 test('complete web configuration passes the build guard', () => {
   assert.doesNotThrow(() => validateWebEnvironment(complete));
 });
+
+test('live invitation release requires App Check while an ordinary release stays compatible', () => {
+  const privateRelease = {...complete, VITE_PRIVATE_EVENTS_ENABLED:'true'};
+  assert.throws(() => validateWebEnvironment(privateRelease), /App Check site key/);
+  assert.doesNotThrow(() => validateWebEnvironment({...privateRelease,VITE_APP_CHECK_RECAPTCHA_ENTERPRISE_SITE_KEY:'synthetic_public_site_key_12345'}));
+  assert.doesNotThrow(() => validateWebEnvironment({...privateRelease,VITE_READ_ONLY_PREVIEW:'true'}));
+});

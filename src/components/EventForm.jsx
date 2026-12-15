@@ -1,5 +1,6 @@
 import EventPosterPicker from './EventPosterPicker';
 import InviteePicker from '../invitations/InviteePicker';
+import ContactInvitationReview from '../invitations/ContactInvitationReview';
 import { PRIVATE_EVENTS_ENABLED } from '../config/releaseGates.mjs';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import ReciterFields from './ReciterFields';
@@ -29,6 +30,7 @@ export default function EventForm({
 }) {
   const id = useId();
   const [invitees,setInvitees]=useState(initialEvent?.invitedNumbers || []);
+  const [automaticGuests,setAutomaticGuests]=useState([]),[personalGuests,setPersonalGuests]=useState([]),[contactCheckPending,setContactCheckPending]=useState(false);
   const submittingRef = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const userName  = profile?.fullName  || user?.displayName || user?.email?.split('@')[0] || '';
@@ -279,6 +281,7 @@ export default function EventForm({
 
   const submit = async e => {
     e.preventDefault();
+    if(form.visibility==='invitation-only'&&!registrationMode&&contactCheckPending)return;
     if (saving || submitDisabled || submittingRef.current) return;
     const addressText = typeof form.address === 'string'
       ? form.address.trim()
@@ -330,7 +333,7 @@ export default function EventForm({
       await onSubmit({
         ...form,
         visibility:form.visibility==='invitation-only'?'invitation-only':'public',
-        ...(form.visibility==='invitation-only'?{invitedNumbers:invitees}:{}),
+        ...(form.visibility==='invitation-only'?{invitedNumbers:registrationMode?invitees:[],...(!registrationMode?{automaticGuests:automaticGuests.map(row=>row.phone),personalGuests}:{} )}:{}),
         hostName: getCentreName(form.organiserType) || form.hostName,
         organiserName: getCentreName(form.organiserType) || form.organiserName || '',
         imageUrl,
@@ -376,7 +379,7 @@ export default function EventForm({
         <span>I am adding this event on behalf of someone else</span>
       </label>
 
-      {invitationModeEnabled && form.organiserType==='private' && (!initialEvent?.id || initialEvent.visibility==='invitation-only') && <section><label>Who can see this event?<select value={form.visibility || 'public'} onChange={e=>setForm(current=>({...current,visibility:e.target.value}))}><option value='public'>Public</option><option value='invitation-only'>Invitation only</option></select></label><p className='small'>Invitation-only events are visible to the host, invited members and authorised administrators.</p>{form.visibility==='invitation-only'&&!registrationMode&&<p className='small'>This single-date event and its invitation list are removed 90 days after the event.</p>}{form.visibility==='invitation-only'&&!initialEvent?.id&&<InviteePicker value={invitees} onChange={setInvitees} disabled={saving || submitting}/>}</section>}
+      {invitationModeEnabled && form.organiserType==='private' && (!initialEvent?.id || initialEvent.visibility==='invitation-only') && <section><label>Who can see this event?<select value={form.visibility || 'public'} onChange={e=>setForm(current=>({...current,visibility:e.target.value}))}><option value='public'>Public</option><option value='invitation-only'>Invitation only</option></select></label><p className='small'>Invitation-only events are visible to the host, invited members and authorised administrators.</p>{form.visibility==='invitation-only'&&!registrationMode&&<p className='small'>This single-date event and its invitation list are removed 90 days after the event.</p>}{form.visibility==='invitation-only'&&registrationMode&&!initialEvent?.id&&<InviteePicker value={invitees} onChange={setInvitees} disabled={saving || submitting}/>} {form.visibility==='invitation-only'&&!registrationMode&&<ContactInvitationReview value={automaticGuests} onChange={setAutomaticGuests} personal={personalGuests} onPersonalChange={setPersonalGuests} onPendingChange={setContactCheckPending} disabled={saving||submitting}/>}</section>}
       {/* Organiser Type — private or specific organisation */}
       <div style={{ marginBottom: 14 }}>
         <label htmlFor={id + '-organiser'} style={{ display: 'block', marginBottom: 6 }}>
@@ -689,7 +692,7 @@ export default function EventForm({
           Cancel
         </button>
       )}
-      <button type="submit" disabled={submitDisabled || saving || submitting || uploadingImg}>
+      <button type="submit" disabled={submitDisabled || saving || submitting || uploadingImg || (form.visibility==='invitation-only'&&!registrationMode&&contactCheckPending)}>
         {uploadingImg ? 'Uploading photo…' : saving || submitting ? 'Saving…' : submitLabel || (initialEvent?.id ? 'Update Event' : 'Add Event')}
       </button>
     </form>

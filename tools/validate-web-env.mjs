@@ -1,3 +1,4 @@
+import {appCheckConfig} from '../src/config/appCheck.mjs';
 // Fail before emitting a deployable bundle rather than shipping a broken boot.
 export function validateWebEnvironment(env) {
   const required = ['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_AUTH_DOMAIN',
@@ -8,5 +9,8 @@ export function validateWebEnvironment(env) {
   if (missing.length) throw new Error('Web release configuration missing: ' + missing.join(', '));
   if (!/^AIza[A-Za-z0-9_-]{35}$/.test(env.VITE_FIREBASE_API_KEY)) {
     throw new Error('Web release Firebase API key is invalid.');
+  }
+  if (env.VITE_PRIVATE_EVENTS_ENABLED === 'true' && env.VITE_READ_ONLY_PREVIEW !== 'true' && !appCheckConfig(env).configured) {
+    throw new Error('Invitation events require a configured public App Check site key.');
   }
 }

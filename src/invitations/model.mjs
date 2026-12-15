@@ -21,3 +21,13 @@ export function filterInviteeContacts(contacts, search) {
 export function matchingContacts(contacts, search) {
   return filterInviteeContacts(contacts,search).slice(0,30);
 }
+// Only the selected numbers go to the server. Keep their on-device names and
+// retain unmatched contacts for personal sharing without exposing a reason.
+export function reviewInvitees(selected,members) {
+  const rows=[...new Map(selected.map(row=>{
+    const phone=normaliseInviteePhone(row.phone);return [phone,{name:String(row.name||'Contact').trim().slice(0,100)||'Contact',phone}];
+  })).values()];
+  if(rows.length>INVITEE_LIMIT)throw Error('Select at most 50 guests.');
+  const allowed=new Set((members||[]).map(row=>normaliseInviteePhone(row.phone)));
+  return {ready:rows.filter(row=>allowed.has(row.phone)),personal:rows.filter(row=>!allowed.has(row.phone)),numbers:rows.map(row=>row.phone)};
+}
