@@ -13,3 +13,14 @@ The server now excludes owned events from the Invited list even when a host join
 - Physical-device acceptance remains a user check. No native SDK/package changes or new app-store binary are required for matching testing runtimes.
 
 Publication identifiers, live verification and rollback details are recorded below after release. WhatsApp outbound sending remains disabled pending Meta/provider completion.
+
+## Published and verified
+Native source commit: `3fdacb2c1d482fd379c699cdeb157dce5016288c`; web source commit: `091146d0110a4032bccb4d442d8830d724ecfe54`. Both pushed to approved origin/main and verified before publication.
+- ios: testing update `01a280a8-0d27-72e7-828f-464ea0c9b1d9`, group `f80838eb-71ea-4c21-864b-c66a9479fa46`. Runtime matches the installed testing build; served manifest and launch-bundle SHA-256 verified. New navigation text is present and the obsolete event selector is absent.
+- android: testing update `01a280a8-0d27-7712-ab81-bedfb37154b2`, group `23530bc2-3df1-4437-a390-1f1b5539ea43`. Runtime matches the installed testing build; served manifest and launch-bundle SHA-256 verified. New navigation text is present and the obsolete event selector is absent.
+- Web hosting `sites/community-event-8b639/versions/92b01dcfaf58f095`, released `2026-12-16T21:00:18.970Z`. Canonical domain assets/routes match the tested build (16 exact hashes); signed invitation landing and app handoff remain available. Last verified rollback version: `sites/community-event-8b639/versions/c4a32efbc7d6d14e`.
+- `listPrivateEvents` ACTIVE, updated `2026-12-16T21:02:12.340258613Z`. Private events enabled, phone-key secret bound, unauthenticated calls rejected with 401, WhatsApp sending off. Only this backend function was updated.
+- Initial Firebase API/service failures were retried successfully; no deployment remains blocked. No app-store binary or public native-channel release was made. EAS configuration restored byte-for-byte after testing OTA publication.
+- Previous testing OTA rollback points: iOS `01a27d49-96f6-7f43-bb2c-04c03c133e42`; Android `01a27d49-96f6-7e9e-b550-c7b7e104bb76`.
+
+Open the testing app online for about 30 seconds, fully close/reopen, then check Invited, Hosting > Manage invitation > Back, and Admin > Private event review > Back. Refresh/reopen the web app. Verify on physical Android/iPhone; automated presentation tests do not claim physical-device acceptance. Logs, screenshots, fingerprints and served-asset verification are retained in `C:/Users/sajja/Documents/Codex/2026-10-18/th/work/invitation-tabs-*`.
