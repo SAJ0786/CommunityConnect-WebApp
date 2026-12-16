@@ -1374,7 +1374,7 @@ export default function AdminDashboard({ events, user, profile, setPage, setEdit
   return (
     <div className="cc-events-admin">
       <header className="cc-admin-header"><p>{profile?.fullName || user?.email} · <RoleBadge role={profile?.role}/></p><p>{isSuperAdmin ? 'All locations' : adminCity} · Events</p></header>
-      {PRIVATE_EVENTS_ENABLED && <button onClick={()=>setPage('private-management')}>Invitation-only events · admin management</button>}
+      {PRIVATE_EVENTS_ENABLED && <button onClick={()=>setPage('private-management')}>Private event review</button>}
       {tab === 'overview' ? <AdminActionPanels groups={adminGroups} onSelect={setTab}/> : <nav className="cc-admin-tool-nav" aria-label="Admin tools"><BackControl onClick={() => setTab('overview')} label="Admin Dashboard"/><span>{adminGroups.flatMap(group => group.items).find(item => item[0] === tab)?.[1]}</span></nav>}
 
       {tab === 'troubleshooting' && <DiagnosticsRegister user={user} profile={profile}/>}
